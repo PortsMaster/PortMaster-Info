@@ -49029,6 +49029,99 @@
       },
       "version": 4
     },
+    "ghostship.zip": {
+      "attr": {
+        "arch": [
+          "aarch64",
+          "x86_64"
+        ],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "steamdeck:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "paid",
+        "desc": "Ghostship is the HarbourMasters PC port of Super Mario 64, built from the decompilation, with enhancements such as higher frame rates, widescreen support and mod support.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "platformer",
+          "adventure"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Copy your Super Mario 64 US or JP .z64 rom to ports/ghostship/baseroms. On first launch it is converted to sm64.o2r, which can take a few minutes.",
+        "inst_md": null,
+        "min_glibc": "2.29",
+        "porter": [
+          "monkeyx-net"
+        ],
+        "reqs": [],
+        "rtr": false,
+        "runtime": [],
+        "store": [],
+        "title": "Ghostship"
+      },
+      "items": [
+        "Ghostship.sh",
+        "ghostship"
+      ],
+      "items_opt": null,
+      "name": "ghostship.zip",
+      "source": {
+        "date_added": "2026-11-30",
+        "date_updated": "2026-11-30",
+        "md5": "c75bb6b46f30abce8bb60c9204da1df4",
+        "release_id": "2026-11-30_0234",
+        "repo": "multiverse",
+        "size": 17619179,
+        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-11-30_0234/ghostship.zip"
+      },
+      "version": 4
+    },
     "ghosttrap.zip": {
       "attr": {
         "arch": [
@@ -67484,6 +67577,98 @@
         "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2025-01-02_1923/lierolibre.zip"
       },
       "version": 2
+    },
+    "lighthouse.zip": {
+      "attr": {
+        "arch": [
+          "aarch64",
+          "x86_64"
+        ],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "steamdeck:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "paid",
+        "desc": "Lighthouse is the HarbourMasters PC port of Banjo-Kazooie, with Anchor multiplayer, romhack and multi-language support, and a built-in randomizer.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "platformer"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Copy your Banjo-Kazooie .z64 rom to ports/lighthouse/baseroms. The rom is converted to bk.o2r on first launch, which can take a few minutes; choose No at 'Run Lighthouse?' when it finishes and the game restarts automatically.",
+        "inst_md": null,
+        "min_glibc": "2.30",
+        "porter": [
+          "monkeyx-net"
+        ],
+        "reqs": [],
+        "rtr": false,
+        "runtime": [],
+        "store": [],
+        "title": "Lighthouse"
+      },
+      "items": [
+        "Lighthouse.sh",
+        "lighthouse"
+      ],
+      "items_opt": null,
+      "name": "lighthouse.zip",
+      "source": {
+        "date_added": "2026-11-30",
+        "date_updated": "2026-11-30",
+        "md5": "a74c29e9eadc0333e4e1755196ed0fd7",
+        "release_id": "2026-11-30_0234",
+        "repo": "multiverse",
+        "size": 18611134,
+        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-11-30_0234/lighthouse.zip"
+      },
+      "version": 4
     },
     "lilt.zip": {
       "attr": {
@@ -111876,8 +112061,8 @@
         ],
         "image": {
           "covers": [
-            "cover.smb1.png",
-            "cover.smbll.png"
+            "cover.smbll.png",
+            "cover.smb1.png"
           ],
           "screenshot": "screenshot.jpg",
           "thumbnail": null,
@@ -112789,6 +112974,7 @@
         "inst_md": null,
         "min_glibc": null,
         "porter": [
+          "Jeod",
           "beniamino",
           "monkeyx-net"
         ],
@@ -112812,12 +112998,12 @@
       },
       "source": {
         "date_added": "2024-04-10",
-        "date_updated": "2026-11-17",
-        "md5": "eb7aa63f3932447d987bddd9ce055059",
-        "release_id": "2026-11-17_0625",
+        "date_updated": "2026-11-30",
+        "md5": "ff14ab22ca1a8ab77f7b1aa9c2dbe58d",
+        "release_id": "2026-11-30_0234",
         "repo": "multiverse",
-        "size": 70805447,
-        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-11-17_0625/soh.zip"
+        "size": 70805454,
+        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-11-30_0234/soh.zip"
       },
       "version": 4
     },
@@ -112913,12 +113099,12 @@
       },
       "source": {
         "date_added": "2024-06-10",
-        "date_updated": "2026-03-16",
-        "md5": "c469d3209bcfb65cfb881623dfcb7719",
-        "release_id": "2026-03-16_2253",
+        "date_updated": "2026-11-30",
+        "md5": "2c111bf9080afcac9d3a2b958754cbcf",
+        "release_id": "2026-11-30_0234",
         "repo": "multiverse",
-        "size": 24005320,
-        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-03-16_2253/soh2.zip"
+        "size": 24223932,
+        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-11-30_0234/soh2.zip"
       },
       "version": 4
     },
@@ -115219,7 +115405,8 @@
     "spaghettikart.zip": {
       "attr": {
         "arch": [
-          "aarch64"
+          "aarch64",
+          "x86_64"
         ],
         "avail": [
           "rg-arc-d:ALL",
@@ -115257,14 +115444,15 @@
           "rp5:ALL",
           "rpmini:ALL",
           "gkd-bubble:ALL",
+          "steamdeck:ALL",
           "xu10:ALL",
           "r33s:ALL",
           "r35s:ALL",
           "r36s:ALL"
         ],
         "availability": "paid",
-        "desc": "Mario Kart 64 introduced 3D graphics, 4-player mode, Mirror Mode, Wario and Donkey Kong to the Mario Kart franchise.\n\nSpaghettiKart is the HarbourMasters decompilation and port of the Nintendo 64 classic.",
-        "desc_md": "Mario Kart 64 introduced 3D graphics, 4-player mode, Mirror Mode, Wario and Donkey Kong to the Mario Kart franchise.\n\n[SpaghettiKart](https://github.com/HarbourMasters/SpaghettiKart/tree/main) is the HarbourMasters decompilation and port of the Nintendo 64 classic.\n",
+        "desc": "SpaghettiKart is the HarbourMasters PC port of Mario Kart 64, built from the decompilation, with enhancements such as higher frame rates, widescreen support and mod support.",
+        "desc_md": null,
         "exp": false,
         "genres": [
           "racing"
@@ -115277,11 +115465,12 @@
           "thumbnail": null,
           "video": null
         },
-        "inst": "After installing the port, copy your original Mario Kart 64 .z64 file to ports/spaghettikart. The sha1 sum must be 579C48E211AE952530FFC8738709F078D5DD215E; other versions will not work. ",
-        "inst_md": "After installing the port, copy your original Mario Kart 64 `.z64` file to `ports/spaghettikart`. The sha1 sum must be 579C48E211AE952530FFC8738709F078D5DD215E; other versions will not work. ",
-        "min_glibc": "",
+        "inst": "Copy your Mario Kart 64 US .z64 rom to ports/spaghettikart/baseroms. The sha1 sum must be 579C48E211AE952530FFC8738709F078D5DD215E; other versions will not work. The rom is converted to mk64.o2r on first launch, which can take a few minutes.",
+        "inst_md": null,
+        "min_glibc": "2.29",
         "porter": [
-          "beniamino"
+          "beniamino",
+          "monkeyx-net"
         ],
         "reqs": [],
         "rtr": false,
@@ -115303,12 +115492,12 @@
       },
       "source": {
         "date_added": "2025-06-23",
-        "date_updated": "2025-09-08",
-        "md5": "cb4ac2134b573321fb33cb363eecb827",
-        "release_id": "2025-09-08_1359",
+        "date_updated": "2026-11-30",
+        "md5": "2461669c64cac33ad28cde153daa8773",
+        "release_id": "2026-11-30_0234",
         "repo": "multiverse",
-        "size": 13514712,
-        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2025-09-08_1359/spaghettikart.zip"
+        "size": 18302625,
+        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-11-30_0234/spaghettikart.zip"
       },
       "version": 4
     },
@@ -117598,6 +117787,104 @@
       },
       "version": 2
     },
+    "starship.zip": {
+      "attr": {
+        "arch": [
+          "aarch64",
+          "x86_64"
+        ],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "steamdeck:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "paid",
+        "desc": "Starship is the HarbourMasters PC port of Star Fox 64, built from the decompilation, with enhancements such as higher frame rates, widescreen support and mod support.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "action"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Copy your Star Fox 64 US v1.0 or v1.1 .z64 rom to ports/starship/baseroms. JP, EU and CN roms are optional and add voice packs. The rom is converted to sf64.o2r on first launch, which can take a few minutes.",
+        "inst_md": null,
+        "min_glibc": "2.29",
+        "porter": [
+          "monkeyx-net"
+        ],
+        "reqs": [],
+        "rtr": false,
+        "runtime": [],
+        "store": [],
+        "title": "Starship"
+      },
+      "items": [
+        "Starship.sh",
+        "starship"
+      ],
+      "items_opt": null,
+      "name": "starship.zip",
+      "rating": {
+        "average_rating": 5.0,
+        "max_rating": "5",
+        "min_rating": "5",
+        "total_ratings": 1
+      },
+      "source": {
+        "date_added": "2025-06-09",
+        "date_updated": "2026-11-30",
+        "md5": "8bd78d8d1923fac4d3b455405708cb7b",
+        "release_id": "2026-11-30_0234",
+        "repo": "multiverse",
+        "size": 13183555,
+        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-11-30_0234/starship.zip"
+      },
+      "version": 4
+    },
     "starvsthegame.zip": {
       "attr": {
         "arch": [
@@ -118346,12 +118633,12 @@
       "name": "sternenfuchs.zip",
       "source": {
         "date_added": "2026-09-28",
-        "date_updated": "2026-11-17",
-        "md5": "d9c32e9566a890d6a89a7e561b1b5909",
-        "release_id": "2026-11-17_0625",
+        "date_updated": "2026-11-30",
+        "md5": "f078b34366c1088a76a318121af7a838",
+        "release_id": "2026-11-30_0234",
         "repo": "multiverse",
-        "size": 5634937,
-        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-11-17_0625/sternenfuchs.zip"
+        "size": 5642998,
+        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-11-30_0234/sternenfuchs.zip"
       },
       "version": 4
     },
