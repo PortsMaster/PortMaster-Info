@@ -60594,7 +60594,7 @@
           "thumbnail": null,
           "video": null
         },
-        "inst": "Copy Ignition data from your Steam installation with the 3dfx Release 3 patch into ports/ignitionreloaded/gamedata. No original executable is required.",
+        "inst": "Copy your original Ignition game data into ports/ignitionreloaded/gamedata. The 3dfx Release 3 patch is optional. No original executable is required.",
         "inst_md": null,
         "min_glibc": "2.18",
         "porter": [
@@ -60608,6 +60608,11 @@
             "developerurl": "https://store.steampowered.com/search/?developer=Unique%20Development%20Studios%20AB",
             "gameurl": "https://store.steampowered.com/app/577990/Ignition/",
             "name": "Steam"
+          },
+          {
+            "developerurl": "https://www.gog.com/en/games?developers=unique-development-studios-ab",
+            "gameurl": "https://www.gog.com/en/game/ignition",
+            "name": "GOG"
           }
         ],
         "title": "Ignition Reloaded"
@@ -60620,12 +60625,12 @@
       "name": "ignitionreloaded.zip",
       "source": {
         "date_added": "2026-12-06",
-        "date_updated": "2026-12-06",
-        "md5": "95b5873a5f3293eabed3e0d2a55e9e33",
-        "release_id": "2026-12-06_0106",
+        "date_updated": "2026-12-08",
+        "md5": "b71ccf950b100f49d9dc613904c414c3",
+        "release_id": "2026-12-08_0036",
         "repo": "main",
-        "size": 1655924,
-        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-06_0106/ignitionreloaded.zip"
+        "size": 1661876,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-08_0036/ignitionreloaded.zip"
       },
       "version": 4
     },
@@ -111260,97 +111265,6 @@
         "repo": "main",
         "size": 13749538,
         "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-09-18_0145/simutrans.zip"
-      },
-      "version": 4
-    },
-    "sinandpunishment.zip": {
-      "attr": {
-        "arch": [
-          "aarch64"
-        ],
-        "avail": [
-          "rg-arc-d:ALL",
-          "rg-arc-s:ALL",
-          "rg353m:ALL",
-          "rg353ps:ALL",
-          "rg351mp:ALL",
-          "rg503:ALL",
-          "rg552:ALL",
-          "rgcubexx:ALL",
-          "rg40xx-h:ALL",
-          "rg40xx-v:ALL",
-          "rg35xx-plus:ALL",
-          "rg35xx-h:ALL",
-          "rg35xx-sp:ALL",
-          "rg34xx-h:ALL",
-          "rg34xx-sp:ALL",
-          "rg28xx:ALL",
-          "rg351p:ALL",
-          "rg351v:ALL",
-          "rgb10:ALL",
-          "rgb20s:ALL",
-          "rgb30:ALL",
-          "rk2023:ALL",
-          "x55:ALL",
-          "rgb10max3:ALL",
-          "rgb10max3pro:ALL",
-          "oga:ALL",
-          "ogs:ALL",
-          "ogu:ALL",
-          "ace:ALL",
-          "chi:ALL",
-          "trimui-smart-pro:ALL",
-          "trimui-brick:ALL",
-          "rp5:ALL",
-          "rpmini:ALL",
-          "gkd-bubble:ALL",
-          "xu10:ALL",
-          "r33s:ALL",
-          "r35s:ALL",
-          "r36s:ALL"
-        ],
-        "availability": "paid",
-        "desc": "Native static recompilation of Treasure's Nintendo 64 rail shooter Sin and Punishment featuring a custom OpenGL ES 3.0 renderer, widescreen support, and dedicated stickless and twin-stick handheld controls.",
-        "desc_md": null,
-        "exp": false,
-        "genres": [
-          "action",
-          "arcade"
-        ],
-        "image": {
-          "covers": [
-            "cover.png"
-          ],
-          "screenshot": "screenshot.png",
-          "thumbnail": null,
-          "video": null
-        },
-        "inst": "Copy your legally obtained Sin and Punishment Nintendo 64 ROM (.z64, .n64, or .v64) into ports/sinandpunishment/roms/ before launching. Optional translation patches (.bps, .ups, .ips, .xdelta) placed in roms/ will be applied automatically on first boot.",
-        "inst_md": null,
-        "min_glibc": "2.30",
-        "porter": [
-          "SerPbone"
-        ],
-        "reqs": [],
-        "rtr": false,
-        "runtime": [],
-        "store": [],
-        "title": "Sin and Punishment"
-      },
-      "items": [
-        "Sin and Punishment.sh",
-        "sinandpunishment"
-      ],
-      "items_opt": null,
-      "name": "sinandpunishment.zip",
-      "source": {
-        "date_added": "2026-12-06",
-        "date_updated": "2026-12-06",
-        "md5": "eb4ae6d6da6c3d0ced4a7d6e1faa5808",
-        "release_id": "2026-12-06_0106",
-        "repo": "main",
-        "size": 4365600,
-        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-06_0106/sinandpunishment.zip"
       },
       "version": 4
     },
