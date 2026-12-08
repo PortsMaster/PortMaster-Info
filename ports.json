@@ -36422,6 +36422,104 @@
       },
       "version": 4
     },
+    "drmariomania.zip": {
+      "attr": {
+        "arch": [],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "full",
+        "desc": "Dr. Mario Mania is a 100% unofficial fan-game based on the Dr. Mario series. Eliminate all viruses in the jar with falling pills, using a hold slot, custom colours, local multiplayer for up to 4 players, a level editor and several gameplay styles.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "puzzle"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Ready to run. No additional files needed.",
+        "inst_md": null,
+        "min_glibc": "",
+        "porter": [
+          "Lamor26"
+        ],
+        "reqs": [],
+        "rtr": true,
+        "runtime": [
+          "godot_4.3.mono.squashfs",
+          "dotnet-8.0.12.squashfs",
+          "weston_pkg_0.2.squashfs"
+        ],
+        "store": [
+          {
+            "developerurl": "",
+            "gameurl": "https://toadfangames.itch.io/dr-mario-mania",
+            "name": "itch.io"
+          }
+        ],
+        "title": "Dr. Mario Mania"
+      },
+      "items": [
+        "Dr Mario Mania.sh",
+        "drmariomania"
+      ],
+      "items_opt": null,
+      "name": "drmariomania.zip",
+      "source": {
+        "date_added": "2026-12-07",
+        "date_updated": "2026-12-07",
+        "md5": "07133f8cb290ccb434acf93c465ac4b8",
+        "release_id": "2026-12-07_2339",
+        "repo": "multiverse",
+        "size": 377950714,
+        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-12-07_2339/drmariomania.zip"
+      },
+      "version": 4
+    },
     "droid7.zip": {
       "attr": {
         "arch": [],
@@ -111268,6 +111366,97 @@
       },
       "version": 4
     },
+    "sinandpunishment.zip": {
+      "attr": {
+        "arch": [
+          "aarch64"
+        ],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "paid",
+        "desc": "Native static recompilation of Treasure's Nintendo 64 rail shooter Sin and Punishment featuring a custom OpenGL ES 3.0 renderer, widescreen support, and dedicated stickless and twin-stick handheld controls.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "action",
+          "arcade"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Copy your legally obtained Sin and Punishment Nintendo 64 ROM (.z64, .n64, or .v64) into ports/sinandpunishment/roms/ before launching. Optional translation patches (.bps, .ups, .ips, .xdelta) placed in roms/ will be applied automatically on first boot.",
+        "inst_md": null,
+        "min_glibc": "2.30",
+        "porter": [
+          "SerPbone"
+        ],
+        "reqs": [],
+        "rtr": false,
+        "runtime": [],
+        "store": [],
+        "title": "Sin and Punishment"
+      },
+      "items": [
+        "Sin and Punishment.sh",
+        "sinandpunishment"
+      ],
+      "items_opt": null,
+      "name": "sinandpunishment.zip",
+      "source": {
+        "date_added": "2026-12-06",
+        "date_updated": "2026-12-07",
+        "md5": "82477cde6a8273981f5f8c8948ff351b",
+        "release_id": "2026-12-07_2339",
+        "repo": "multiverse",
+        "size": 4365585,
+        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-12-07_2339/sinandpunishment.zip"
+      },
+      "version": 4
+    },
     "singoubreaka.zip": {
       "attr": {
         "arch": [
@@ -112747,8 +112936,8 @@
         ],
         "image": {
           "covers": [
-            "cover.sm.png",
-            "cover.smredux.png"
+            "cover.smredux.png",
+            "cover.sm.png"
           ],
           "screenshot": "screenshot.jpg",
           "thumbnail": null,
@@ -120237,6 +120426,96 @@
         "repo": "main",
         "size": 1939860,
         "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-01-25_1827/stuntcarracer.zip"
+      },
+      "version": 4
+    },
+    "stuntraser.zip": {
+      "attr": {
+        "arch": [
+          "aarch64"
+        ],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "paid",
+        "desc": "Native port of the SNES game Stunt Race FX, targeting 60 FPS with scaling to fill widescreen displays. Includes smoother course selection and optimized forest rendering on King\u2019s Forest. Requires your own USA Rev 1 ROM.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "racing"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Copy your own Stunt Race FX (USA) (Rev 1) .sfc or .smc ROM into ports/stuntraser. SHA-1: 781e376ff453a83c7bcf72339abe6b842efd9c86. Game data is extracted locally on first launch.",
+        "inst_md": null,
+        "min_glibc": "2.35",
+        "porter": [
+          "mtoensing"
+        ],
+        "reqs": [],
+        "rtr": false,
+        "runtime": [],
+        "store": [],
+        "title": "Stuntraser"
+      },
+      "items": [
+        "Stuntraser.sh",
+        "stuntraser/"
+      ],
+      "items_opt": null,
+      "name": "stuntraser.zip",
+      "source": {
+        "date_added": "2026-12-07",
+        "date_updated": "2026-12-07",
+        "md5": "70beee9a60c828bb1b36a5345520f79a",
+        "release_id": "2026-12-07_2339",
+        "repo": "multiverse",
+        "size": 1054250,
+        "url": "https://github.com/PortsMaster-MV/PortMaster-MV-New/releases/download/2026-12-07_2339/stuntraser.zip"
       },
       "version": 4
     },
