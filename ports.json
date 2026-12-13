@@ -47418,27 +47418,31 @@
           "r35s:ALL",
           "r36s:ALL"
         ],
-        "desc": "Dink Smallwood is an adventure/role-playing game, similar to classic Zelda, made by RTsoft. Besides twisted humor, it includes the actual game editor, allowing players to create hundreds of new adventures called Dink Modules or D-Mods for short.",
+        "availability": "full",
+        "desc": "Dink Smallwood is a humorous action RPG by RTsoft. Explore a fantasy world as an unlikely hero or play community-made Dink Modules (D-Mods).",
         "desc_md": null,
         "exp": false,
         "genres": [
           "rpg"
         ],
         "image": {
-          "covers": [],
+          "covers": [
+            "cover.png"
+          ],
           "screenshot": "screenshot.png",
           "thumbnail": null,
           "video": null
         },
-        "inst": "Choose dink from the launcher for the base games.\nFor DMODS download the mod from https://www.dinknetwork.com/files/category_dmod/\n\nExtract the .dmod file and copy the extracted folder into the freedink folder",
-        "inst_md": "Choose dink from the launcher for the base games.\nFor DMODS download the mod from the [Website](https://www.dinknetwork.com/files/category_dmod/)\n\nExtract the .dmod file and copy the extracted folder into the freedink folder",
-        "min_glibc": "",
+        "inst": "Ready to run. Choose dink in MiniFE for the base game. Download D-Mods from https://www.dinknetwork.com/files/category_dmod/, extract the .dmod archive, and copy its folder into ports/freedink/.",
+        "inst_md": null,
+        "min_glibc": "2.34",
         "porter": [
           "Cebion"
         ],
         "reqs": [],
         "rtr": true,
         "runtime": [],
+        "store": [],
         "title": "FreeDink"
       },
       "items": [
@@ -47455,12 +47459,12 @@
       },
       "source": {
         "date_added": "2024-09-10",
-        "date_updated": "2024-09-11",
-        "md5": "90df775ed916ba9ef092b8cf1f87a3bc",
-        "release_id": "2024-09-11_1523",
+        "date_updated": "2026-12-13",
+        "md5": "5cad118026b494c27dd0fa9c702720ad",
+        "release_id": "2026-12-13_2238",
         "repo": "main",
-        "size": 63258104,
-        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2024-09-11_1523/freedink.zip"
+        "size": 38755232,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-13_2238/freedink.zip"
       },
       "version": 4
     },
@@ -51504,12 +51508,12 @@
       "name": "goldminer.zip",
       "source": {
         "date_added": "2024-10-30",
-        "date_updated": "2024-10-30",
-        "md5": "0e96cccffd8aa04431cf9ff65d7868fb",
-        "release_id": "2024-10-30_1349",
+        "date_updated": "2026-12-13",
+        "md5": "0f7c2189a201315c4db0760754a35bed",
+        "release_id": "2026-12-13_2238",
         "repo": "main",
-        "size": 1644875,
-        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2024-10-30_1349/goldminer.zip"
+        "size": 1686437,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-13_2238/goldminer.zip"
       },
       "version": 4
     },
@@ -52987,6 +52991,108 @@
         "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2024-07-18_2225/grimstorm.zip"
       },
       "version": 2
+    },
+    "gris.zip": {
+      "attr": {
+        "arch": [
+          "aarch64"
+        ],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "paid",
+        "desc": "A wordless journey through a watercolor world: GRIS walks, sings and regains the colors of her grief in this hand-painted platformer.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "platformer",
+          "adventure"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Put the macOS version of GRIS into ports/gris/gamedata/: GOG's installer (gris_enUS_1_03_28061.pkg) or Steam's GRIS.app (Steam installs it only on a Mac; elsewhere open steam://open/console, run download_depot 683320 683323 8568589837533229382 and copy the GRIS.app it saves in steamapps/content/app_683320/depot_683323/). The first launch converts the game on the handheld: about 40 minutes, once, with about 5 GB free on the card besides the game. No Wi-Fi needed. The game then takes 1.1 GB.",
+        "inst_md": null,
+        "min_glibc": "2.30",
+        "porter": [
+          "Knifethrower"
+        ],
+        "reqs": [],
+        "rtr": false,
+        "runtime": [],
+        "store": [
+          {
+            "developerurl": "https://nomada.studio/",
+            "gameurl": "https://www.gog.com/game/gris",
+            "name": "GOG"
+          },
+          {
+            "developerurl": "https://nomada.studio/",
+            "gameurl": "https://store.steampowered.com/app/683320/GRIS/",
+            "name": "Steam"
+          }
+        ],
+        "title": "GRIS"
+      },
+      "items": [
+        "GRIS.sh",
+        "gris"
+      ],
+      "items_opt": null,
+      "name": "gris.zip",
+      "source": {
+        "date_added": "2026-12-13",
+        "date_updated": "2026-12-13",
+        "md5": "4769f745a6b34e75775e771b5a705c43",
+        "release_id": "2026-12-13_2238",
+        "repo": "main",
+        "size": 46867845,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-13_2238/gris.zip"
+      },
+      "version": 4
     },
     "grizzland.zip": {
       "attr": {
