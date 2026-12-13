@@ -1,0 +1,542 @@
+#!/usr/bin/env python3
+"""
+Download charts for PortMaster's Discover screen, made from port_stats.json.
+
+port_stats.json holds each port's total downloads so far. This keeps a daily history of how many downloads each port
+got over the last few weeks (port_stats_history.json), and from it writes:
+
+- port_trends.json: each port's downloads over the last 7 and 30 days, its total, and its trending and new-port
+  scores, plus the shelves the Discover screen shows (Trending, New & Popular, ..., one per genre), for newer
+  PortMaster GUIs (and anything else that wants them).
+
+featured_ports.json (the hand-made lists) is not touched: older PortMasters, and themes without a Discover screen,
+keep showing it.
+
+    python3 tools/port_trends.py              # once a day: update everything (does nothing if it already ran today)
+    python3 tools/port_trends.py --force      # run even if it already ran today
+    python3 tools/port_trends.py --bootstrap  # rebuild the history from the git history of port_stats.json
+    python3 tools/port_trends.py --dry-run    # print the charts, write nothing
+    python3 tools/port_trends.py --backtest 12  # print the charts as of each of the last 12 Sundays
+
+Standard library only (it runs in the port_stats workflow and on anyone's machine).
+"""
+
+import argparse
+import datetime
+import json
+import math
+import subprocess
+import sys
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+STATS_FILE = ROOT / 'port_stats.json'
+PORTS_FILE = ROOT / 'ports.json'
+HISTORY_FILE = ROOT / 'port_stats_history.json'
+TRENDS_FILE = ROOT / 'port_trends.json'
+
+## Daily history kept, in days. Trending needs 35, new ports 45. (A backtest rebuilds a longer one from git, as can
+## monthly figures if a "best of the month" list is ever wanted.)
+KEEP_DAYS = 63
+
+## Ports per list when printing the charts.
+LIST_LENGTH = 30
+
+## Trending: downloads in the last 7 days against the 28 days before.
+TREND_RECENT = 7
+TREND_BASELINE = 28
+## Added to the expected downloads under the square root, so a port going from 3 to 12 downloads isn't top.
+TREND_DAMPING = 50
+## At least this many downloads in the last 7 days to be trending at all.
+TREND_MIN_RECENT = 70
+
+## New & popular: ports added in the last NEW_DAYS days.
+NEW_DAYS = 45
+
+## A genre shelf needs at least this many ports with downloads this month.
+GENRE_MIN_PORTS = 5
+
+## Sanity checks before anything is written (see check_sane).
+MIN_PORTS_WITH_DOWNLOADS = 200
+MAX_DATA_AGE_DAYS = 3
+MAX_WEEKLY_DROP = 0.7
+
+TREND_FORMAT = 1
+
+GENRES = {
+    ## genre: (shelf name, what the description calls them)
+    'action':       ("Action", "action games"),
+    'platformer':   ("Platformers", "platformers"),
+    'arcade':       ("Arcade", "arcade games"),
+    'adventure':    ("Adventure", "adventures"),
+    'puzzle':       ("Puzzle", "puzzle games"),
+    'rpg':          ("RPGs", "RPGs"),
+    'strategy':     ("Strategy", "strategy games"),
+    'fps':          ("First-Person Shooters", "first-person shooters"),
+    'racing':       ("Racing", "racing games"),
+    'simulation':   ("Simulation", "simulation games"),
+    'sports':       ("Sports", "sports games"),
+    'visual novel': ("Visual Novels", "visual novels"),
+    'casino/card':  ("Cards & Casino", "card and casino games"),
+    'rhythm':       ("Rhythm", "rhythm games"),
+    }
+
+## Dates and times.
+
+def utc(text):
+    when = datetime.datetime.fromisoformat(text.replace('Z', '+00:00'))
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=datetime.timezone.utc)
+    return when.astimezone(datetime.timezone.utc)
+
+
+def day_start(day):
+    return datetime.datetime(day.year, day.month, day.day, tzinfo=datetime.timezone.utc)
+
+
+def parse_day(text):
+    return datetime.date.fromisoformat(text)
+
+
+## The history.
+
+def empty_history():
+    return {
+        'version': 1,
+        'last': None,
+        'start': None,
+        'days': 0,
+        'daily': {},
+        }
+
+
+def load_json(path, default=None):
+    if not path.is_file():
+        return default
+    with path.open('r') as fh:
+        return json.load(fh)
+
+
+def stats_counts(stats):
+    """The {port: downloads} part of port_stats.json, numbers only."""
+    ports = stats.get('ports', {}) if isinstance(stats, dict) else {}
+    return {
+        name: count
+        for name, count in ports.items()
+        if isinstance(count, int) and not isinstance(count, bool)}
+
+
+def extend_days(history, last_day):
+    """Make the daily arrays reach last_day."""
+    if history['start'] is None:
+        history['start'] = last_day.isoformat()
+        history['days'] = 1
+        return
+
+    start = parse_day(history['start'])
+    want = (last_day - start).days + 1
+    if want > history['days']:
+        extra = want - history['days']
+        for counts in history['daily'].values():
+            counts.extend([0] * extra)
+        history['days'] = want
+
+
+def add_snapshot(history, when, counts):
+    """
+    Spread the downloads since the last snapshot over the days between the two, in proportion to the time each day
+    covers. A drop in a port's total (an asset deleted from a release) counts as no downloads.
+    """
+    last = history['last']
+    history['last'] = {'time': when.isoformat(), 'ports': counts}
+
+    if last is None:
+        extend_days(history, when.date())
+        return
+
+    then = utc(last['time'])
+    if when <= then:
+        return
+
+    extend_days(history, when.date())
+    start = parse_day(history['start'])
+    span = (when - then).total_seconds()
+
+    ## The fraction of the span that has passed by the end of each day it covers.
+    pieces = []
+    day = then.date()
+    while day <= when.date():
+        end = min(when, day_start(day + datetime.timedelta(days=1)))
+        pieces.append((day, (end - then).total_seconds() / span))
+        day += datetime.timedelta(days=1)
+
+    old_counts = last['ports']
+    for name, count in counts.items():
+        delta = count - old_counts.get(name, 0)
+        if delta <= 0:
+            continue
+
+        daily = history['daily'].get(name)
+        if daily is None:
+            daily = history['daily'][name] = [0] * history['days']
+
+        given = 0
+        for day, fraction in pieces:
+            share = round(delta * fraction) - given
+            if share <= 0:
+                continue
+            given += share
+
+            index = (day - start).days
+            if index >= 0:
+                daily[index] += share
+
+
+def trim_history(history, keep_days):
+    if history['start'] is None or history['days'] <= keep_days:
+        return
+
+    drop = history['days'] - keep_days
+    history['start'] = (parse_day(history['start']) + datetime.timedelta(days=drop)).isoformat()
+    history['days'] = keep_days
+    for name in list(history['daily']):
+        counts = history['daily'][name][drop:]
+        if any(counts):
+            history['daily'][name] = counts
+        else:
+            del history['daily'][name]
+
+
+def git(*args):
+    return subprocess.check_output(('git', '-C', str(ROOT)) + args)
+
+
+def stats_snapshot_time():
+    """When the current port_stats.json was made: its last commit, or now if it has changed since."""
+    changed = subprocess.call(('git', '-C', str(ROOT), 'diff', '--quiet', 'HEAD', '--', STATS_FILE.name))
+    if changed == 0:
+        text = git('log', '-1', '--format=%cI', '--', STATS_FILE.name).decode().strip()
+        if text:
+            return utc(text)
+
+    return datetime.datetime.now(datetime.timezone.utc)
+
+
+def git_snapshots(until=None):
+    """(time, counts) for every commit of port_stats.json, oldest first."""
+    log = git('log', '--reverse', '--format=%H %cI', '--', STATS_FILE.name).decode().split('\n')
+    commits = []
+    for line in log:
+        if not line.strip():
+            continue
+        sha, when = line.split()
+        when = utc(when)
+        if until is not None and when >= until:
+            break
+        commits.append((sha, when))
+
+    batch = subprocess.Popen(
+        ('git', '-C', str(ROOT), 'cat-file', '--batch'),
+        stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+    for sha, when in commits:
+        batch.stdin.write(f'{sha}:{STATS_FILE.name}\n'.encode())
+        batch.stdin.flush()
+        header = batch.stdout.readline().decode().split()
+        if len(header) < 3 or header[1] == 'missing':
+            continue
+        data = batch.stdout.read(int(header[2]))
+        batch.stdout.read(1)
+
+        try:
+            counts = stats_counts(json.loads(data))
+        except ValueError:
+            continue
+
+        yield when, counts
+
+    batch.stdin.close()
+    batch.wait()
+
+
+def bootstrap(until=None, keep_days=KEEP_DAYS):
+    history = empty_history()
+    for when, counts in git_snapshots(until):
+        add_snapshot(history, when, counts)
+        trim_history(history, keep_days)
+    return history
+
+
+## The charts.
+
+class Window:
+    """Sums of a history's daily downloads in windows that end at the start of `end` (whole days only)."""
+
+    def __init__(self, history, end):
+        self.history = history
+        self.end = end
+        self.start = parse_day(history['start']) if history['start'] else end
+
+    def index(self, day):
+        return (day - self.start).days
+
+    def days(self, name, first, last):
+        """Downloads on days first..last (dates, last not included)."""
+        daily = self.history['daily'].get(name)
+        if daily is None:
+            return 0
+        lo = max(0, self.index(first))
+        hi = max(0, min(len(daily), self.index(last)))
+        return sum(daily[lo:hi])
+
+    def last(self, name, days, skip=0):
+        """Downloads in the `days` days before the end, leaving out the last `skip` days."""
+        last = self.end - datetime.timedelta(days=skip)
+        return self.days(name, last - datetime.timedelta(days=days), last)
+
+    def covers(self, days):
+        return self.index(self.end) >= days
+
+
+def port_attr(port, key, default=None):
+    attr = port.get('attr')
+    if not isinstance(attr, dict):
+        return default
+    return attr.get(key, default)
+
+
+def date_added(port):
+    try:
+        return parse_day(port['source']['date_added'])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def chart_ports(ports_json, end):
+    """The ports that can be in a chart as of `end`: in ports.json, not experimental, added before `end`."""
+    result = {}
+    for name, port in ports_json.get('ports', {}).items():
+        if not isinstance(port, dict) or port_attr(port, 'exp', False):
+            continue
+        added = date_added(port)
+        if added is not None and added >= end:
+            continue
+        result[name] = port
+    return result
+
+
+def compute_scores(history, ports_json, totals, end):
+    """{port: scores} as of the start of `end`."""
+    window = Window(history, end)
+    ports = chart_ports(ports_json, end)
+    trend_ok = window.covers(TREND_RECENT + TREND_BASELINE)
+
+    ## How much busier the whole site was this week than in the weeks before, so a busy week doesn't make every
+    ## port look like it's trending.
+    site_recent = sum(window.last(name, TREND_RECENT) for name in ports)
+    site_baseline = sum(window.last(name, TREND_BASELINE, skip=TREND_RECENT) for name in ports)
+    site_factor = (site_recent / (site_baseline * TREND_RECENT / TREND_BASELINE)) if site_baseline else 1.0
+
+    scores = {}
+    for name, port in ports.items():
+        d7 = window.last(name, 7)
+        d30 = window.last(name, 30)
+        entry = {
+            'd7': d7,
+            'd30': d30,
+            'total': totals.get(name, 0),
+            }
+
+        added = date_added(port)
+        age = (end - added).days if added is not None else None
+
+        if age is not None and age < NEW_DAYS:
+            ## Downloads per day since it was added; the launch day's spike left out once there are 3 days.
+            first = added + datetime.timedelta(days=1) if age >= 3 else added
+            days = max(1, (end - first).days)
+            entry['new'] = round(window.days(name, first, end) / days, 1)
+
+        elif trend_ok and (age is None or age >= TREND_RECENT + TREND_BASELINE) and d7 >= TREND_MIN_RECENT:
+            expected = window.last(name, TREND_BASELINE, skip=TREND_RECENT) * TREND_RECENT / TREND_BASELINE
+            expected *= site_factor
+            entry['trend'] = round((d7 - expected) / math.sqrt(expected + TREND_DAMPING), 2)
+
+        scores[name] = entry
+
+    return scores
+
+
+def top(scores, key, length=LIST_LENGTH, only=None):
+    picked = [
+        (entry[key], name)
+        for name, entry in scores.items()
+        if entry.get(key, 0) > 0 and (only is None or only(name))]
+    picked.sort(key=lambda item: (-item[0], item[1]))
+    return [name for _, name in picked[:length]]
+
+
+def build_shelves(scores, ports_json):
+    """
+    The Discover screen's shelves, in order: {"id", "name", "description", "field", "filters"}. A GUI ranks the ports
+    the device can run by `field` (a port_trends.json number, highest first), keeping those that match every one of
+    `filters` (PortMaster's port filters: a genre, 'rtr', '!rtr'). Genre shelves only for genres with enough ports.
+    """
+    ports = ports_json.get('ports', {})
+    shelves = [
+        {'id': 'trending', 'name': "Trending", 'description': "Top trending ports in the last 7 days.", 'field': 'trend'},
+        {'id': 'new', 'name': "New & Popular", 'description': f"The most downloaded new ports from the last {NEW_DAYS} days.", 'field': 'new'},
+        {'id': 'week', 'name': "Popular This Week", 'description': "The most downloaded ports in the last 7 days.", 'field': 'd7'},
+        {'id': 'month', 'name': "Top This Month", 'description': "The most downloaded ports in the last 30 days.", 'field': 'd30'},
+        {'id': 'rtr', 'name': "Top Ready to Run", 'description': "Popular ports that need no game files.", 'field': 'd30', 'filters': ['rtr']},
+        {'id': 'all-time', 'name': "All-Time Top", 'description': "The most downloaded ports ever.", 'field': 'total'},
+        ]
+
+    for genre, (name, phrase) in GENRES.items():
+        def in_genre(port_name, genre=genre):
+            return genre in (port_attr(ports.get(port_name, {}), 'genres') or [])
+
+        if len(top(scores, 'd30', only=in_genre)) >= GENRE_MIN_PORTS:
+            shelves.append({
+                'id': f'genre-{genre}', 'name': name,
+                'description': f"The most downloaded {phrase} in the last 30 days.",
+                'field': 'd30', 'filters': [genre]})
+
+    return shelves
+
+
+def check_sane(scores, history, end, now, old_trends):
+    """Reasons not to publish these charts (broken stats, a stopped history), or an empty list."""
+    problems = []
+
+    with_downloads = sum(1 for entry in scores.values() if entry['d30'] > 0)
+    if with_downloads < MIN_PORTS_WITH_DOWNLOADS:
+        problems.append(f"only {with_downloads} ports have downloads in the last 30 days")
+
+    last = utc(history['last']['time']) if history.get('last') else None
+    if last is None or (now - last).days > MAX_DATA_AGE_DAYS:
+        problems.append(f"the newest download figures are from {last}")
+
+    if not Window(history, end).covers(TREND_RECENT + TREND_BASELINE):
+        problems.append(f"the history starts {history['start']}, not enough for trending")
+
+    week = sum(entry['d7'] for entry in scores.values())
+    old_week = old_trends.get('downloads_7d') if isinstance(old_trends, dict) else None
+    if isinstance(old_week, int) and old_week > 0 and week < old_week * (1 - MAX_WEEKLY_DROP):
+        problems.append(f"downloads this week fell from {old_week} to {week}")
+
+    return problems
+
+
+
+def trends_json(scores, shelves, end, now):
+    return {
+        'version': TREND_FORMAT,
+        'generated': now.replace(microsecond=0).isoformat(),
+        'as_of': end.isoformat(),
+        'downloads_7d': sum(entry['d7'] for entry in scores.values()),
+        'shelves': shelves,
+        'ports': {name: scores[name] for name in sorted(scores)},
+        }
+
+
+## Output.
+
+def print_shelves(shelves, scores, ports_json, rows=10):
+    ports = ports_json.get('ports', {})
+    for shelf in shelves:
+        filters = shelf.get('filters', [])
+
+        def matches(name):
+            attr = ports.get(name, {}).get('attr', {})
+            for f in filters:
+                if f == 'rtr' and not attr.get('rtr'):
+                    return False
+                if f == '!rtr' and attr.get('rtr'):
+                    return False
+                if f not in ('rtr', '!rtr') and f not in (attr.get('genres') or []):
+                    return False
+            return True
+
+        print(f"{shelf['name']} ({shelf['id']}): {shelf['description']}")
+        for rank, name in enumerate(top(scores, shelf['field'], length=rows, only=matches), 1):
+            title = port_attr(ports.get(name, {}), 'title', name)
+            entry = scores[name]
+            print(f"  {rank:2}. {title[:34]:34} {shelf['field']}={entry.get(shelf['field'])}  d7={entry['d7']} d30={entry['d30']}")
+
+
+def write_json(path, data, **kwargs):
+    with path.open('w') as fh:
+        json.dump(data, fh, **kwargs)
+        fh.write('\n')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+    parser.add_argument('--bootstrap', action='store_true', help="rebuild the history from git")
+    parser.add_argument('--dry-run', action='store_true', help="print the charts, write nothing")
+    parser.add_argument('--force', action='store_true', help="run even if it already ran today")
+    parser.add_argument('--backtest', type=int, metavar='WEEKS', help="print the charts as of the last WEEKS Sundays")
+    args = parser.parse_args()
+
+    now = datetime.datetime.now(datetime.timezone.utc)
+    ports_json = load_json(PORTS_FILE, {})
+    old_trends = load_json(TRENDS_FILE, {})
+
+    if args.backtest:
+        today = now.date()
+        sunday = today - datetime.timedelta(days=(today.weekday() + 1) % 7)
+        history = bootstrap(keep_days=TREND_RECENT + TREND_BASELINE + 7 * args.backtest + 7)
+        totals = history['last']['ports']
+        for week in range(args.backtest - 1, -1, -1):
+            end = sunday - datetime.timedelta(days=7 * week)
+            scores = compute_scores(history, ports_json, totals, end)
+            print(f"===== As of {end} =====")
+            shelves = build_shelves(scores, ports_json)
+            print_shelves([shelf for shelf in shelves if shelf['id'] in ('trending', 'new', 'month')], scores, ports_json)
+        return 0
+
+    snapshot_time = stats_snapshot_time()
+    end = snapshot_time.date()
+
+    if not (args.force or args.bootstrap or args.dry_run) and old_trends.get('as_of') == end.isoformat():
+        print(f"Charts for {end} are already made.")
+        return 0
+
+    if args.bootstrap:
+        print("Rebuilding the history from git.")
+        history = bootstrap()
+    else:
+        history = load_json(HISTORY_FILE) or empty_history()
+
+    counts = stats_counts(load_json(STATS_FILE, {}))
+    add_snapshot(history, snapshot_time, counts)
+    trim_history(history, KEEP_DAYS)
+
+    scores = compute_scores(history, ports_json, counts, end)
+    shelves = build_shelves(scores, ports_json)
+
+    if args.dry_run:
+        print(f"Charts as of {end} (history {history['start']}, {history['days']} days):")
+        print_shelves(shelves, scores, ports_json)
+        for problem in check_sane(scores, history, end, now, old_trends):
+            print(f"Would not publish: {problem}")
+        return 0
+
+    write_json(HISTORY_FILE, history, separators=(',', ':'), sort_keys=True)
+
+    problems = check_sane(scores, history, end, now, old_trends)
+    if problems:
+        for problem in problems:
+            print(f"Not publishing the charts: {problem}", file=sys.stderr)
+        return 1
+
+    write_json(TRENDS_FILE, trends_json(scores, shelves, end, now), separators=(',', ':'))
+
+    print(f"Charts for {end} written.")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

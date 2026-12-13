@@ -9,11 +9,15 @@ import urllib.request
 
 from pathlib import Path
 
+## (repo, how many already known releases to refresh). The ports repos refresh every release: a port that hasn't
+## been updated in a while is still downloaded from its old release, and a cap would freeze its count.
+ALL_RELEASES = None
+
 repos = [
     ("https://api.github.com/repos/PortsMaster/PortMaster-Releases", 10),
-    ("https://api.github.com/repos/PortsMaster/PortMaster-New", 1000),
+    ("https://api.github.com/repos/PortsMaster/PortMaster-New", ALL_RELEASES),
     ("https://api.github.com/repos/PortsMaster-MV/PortMaster-Multiverse", 10),
-    ("https://api.github.com/repos/PortsMaster-MV/PortMaster-MV-New", 1000),
+    ("https://api.github.com/repos/PortsMaster-MV/PortMaster-MV-New", ALL_RELEASES),
     ]
 
 
@@ -52,7 +56,7 @@ def fetch_json(url):
 def fetch_recent_data(raw_data, repo, latest=10):
     for i in range(1, 300):
         print(f"Fetching releases page {i} of {repo}.")
-        temp_data = fetch_json(f'{repo}/releases?page={i}')
+        temp_data = fetch_json(f'{repo}/releases?per_page=100&page={i}')
 
         if temp_data is None or len(temp_data) == 0:
             break
@@ -62,7 +66,8 @@ def fetch_recent_data(raw_data, repo, latest=10):
 
             if tag_name in raw_data['releases']:
                 print(f"- Updating {tag_name}")
-                latest -= 1
+                if latest is not None:
+                    latest -= 1
             else:
                 print(f"- New Release {tag_name}")
                 raw_data['releases'].append(tag_name)
@@ -82,7 +87,7 @@ def fetch_recent_data(raw_data, repo, latest=10):
 
                 release_data[asset_name] = asset['download_count']
 
-            if latest <= 0:
+            if latest is not None and latest <= 0:
                 return
 
 

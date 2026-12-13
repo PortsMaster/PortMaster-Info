@@ -14,4 +14,28 @@ This is **not** a database.
 | `port_stats.json`         | The number of downloads for ports and total downloads so far from github.      |
 | `port_stats_raw.json`     | Cache so we don't have to hammer github to update the `ports_stats.json` file. |
 | `porters.json`            | Information about porters                                                      |
+| `featured_ports.json`     | Hand-made featured ports lists, for PortMasters (and themes) without the Discover screen. |
+| `port_stats_history.json` | Downloads per port per day, the last few weeks. Kept by `tools/port_trends.py`. |
+| `port_trends.json`        | Each port's downloads over 7 and 30 days, total, trending / new scores, and the Discover screen's shelves. |
 | `sources.json`            | Sources for ports.                                                             |
+
+
+# Download charts
+
+`tools/port_trends.py` runs once a day in the `port_stats` workflow. It turns the download counts into a daily
+history and writes `port_trends.json`: each port's figures, and the shelves of PortMaster's Discover screen
+(Trending, New & Popular, Popular This Week, Top This Month, Top Ready to Run, All-Time Top, then one per genre).
+A shelf names a figure to rank by and PortMaster's port filters (a genre, `rtr`, `!rtr`); each device ranks the
+ports it can run. Change the shelves here and every new PortMaster shows them, no release needed.
+
+- Trending: downloads in the last 7 days against the 28 before, `(d7 - expected) / sqrt(expected + 50)`, with
+  `expected` scaled by how busy the whole site was that week. At least 70 downloads in the week; ports added in
+  the last 35 days go in New & Popular instead.
+- New & Popular: downloads per day since the port was added (launch day left out), ports added in the last 45 days.
+- Popular This Week / Top This Month / genre shelves: downloads in the last 7 / 30 days. All-Time: total downloads.
+
+`featured_ports.json` is not touched: older PortMasters and themes without a Discover screen show those lists.
+
+It won't publish if the figures look broken (few ports with downloads, data older than 3 days, a 70% drop in a
+week); the job fails and yesterday's `port_trends.json` stays. `--dry-run` prints the shelves, `--backtest 12` shows
+them as of each of the last 12 Sundays, `--bootstrap` rebuilds the history from the git history of `port_stats.json`.

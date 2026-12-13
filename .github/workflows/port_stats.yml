@@ -38,3 +38,16 @@ jobs:
 
       - name: push changes
         run: git push origin HEAD:main
+
+      # Once a day (the first run after midnight UTC): the download charts and the generated featured lists.
+      # After the stats are pushed, so a failed sanity check fails the job without losing them.
+      - name: update port trends
+        run: python tools/port_trends.py
+
+      - name: commit port trends
+        run: |
+          git add -A
+          git diff-index --quiet HEAD || git commit -a -m "Update port trends"
+
+      - name: push port trends
+        run: git push origin HEAD:main
