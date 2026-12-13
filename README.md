@@ -24,7 +24,7 @@ This is **not** a database.
 
 `tools/port_trends.py` runs once a day in the `port_stats` workflow. It turns the download counts into a daily
 history and writes `port_trends.json`: each port's figures, and the shelves of PortMaster's Discover screen
-(Trending, New & Popular, Popular This Week, Top This Month, Top Ready to Run, All-Time Top, then one per genre).
+(Trending, New & Popular, Top This Month, Top Ready to Run, All-Time Top, then one per genre).
 A shelf names a figure to rank by and PortMaster's port filters (a genre, `rtr`, `!rtr`); each device ranks the
 ports it can run. Change the shelves here and every new PortMaster shows them, no release needed.
 
@@ -32,7 +32,8 @@ ports it can run. Change the shelves here and every new PortMaster shows them, n
   `expected` scaled by how busy the whole site was that week. At least 70 downloads in the week; ports added in
   the last 35 days go in New & Popular instead.
 - New & Popular: downloads per day since the port was added (launch day left out), ports added in the last 45 days.
-- Popular This Week / Top This Month / genre shelves: downloads in the last 7 / 30 days. All-Time: total downloads.
+- Top This Month / genre shelves: downloads in the last 30 days. All-Time: total downloads. (No weekly list: at
+  the top, a week's and a month's downloads rank the same ports; Trending covers the week.)
 
 `featured_ports.json` is not touched: older PortMasters and themes without a Discover screen show those lists.
 

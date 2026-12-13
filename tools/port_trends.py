@@ -387,7 +387,6 @@ def build_shelves(scores, ports_json):
     shelves = [
         {'id': 'trending', 'name': "Trending", 'description': "Top trending ports in the last 7 days.", 'field': 'trend'},
         {'id': 'new', 'name': "New & Popular", 'description': f"The most downloaded new ports from the last {NEW_DAYS} days.", 'field': 'new'},
-        {'id': 'week', 'name': "Popular This Week", 'description': "The most downloaded ports in the last 7 days.", 'field': 'd7'},
         {'id': 'month', 'name': "Top This Month", 'description': "The most downloaded ports in the last 30 days.", 'field': 'd30'},
         {'id': 'rtr', 'name': "Top Ready to Run", 'description': "Popular ports that need no game files.", 'field': 'd30', 'filters': ['rtr']},
         {'id': 'all-time', 'name': "All-Time Top", 'description': "The most downloaded ports ever.", 'field': 'total'},
