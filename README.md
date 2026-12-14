@@ -40,7 +40,7 @@ ports it can run. Change the shelves here and every new PortMaster shows them, n
 **`discover_shelves.json`** lists every Discover shelf, in order (`{"shelves": [...]}`). Each entry:
 
 - **Ranked**: `{"name", "description", "field", "filters"}`. Devices rank the ports they can run by `field`
-  (`trend`, `new`, `d7`, `d30`, `total`), keeping those matching every one of the `filters` (a genre, `rtr`, `!rtr`).
+  (`trend`, `new`, `d7`, `d30`, `total`, or `added` / `updated`: newest first), keeping those matching every one of the `filters` (a genre, `rtr`, `!rtr`).
 - **Porter**: `{"name", "description", "porter": "Cebion"}`. That porter's ports, ranked by `field` (default `d30`).
 - **Genres**: `{"genres": {"action": {"name", "description"}, ...}, "field", "min_ports"}`. A ranked shelf for each
   genre with at least `min_ports` ports.

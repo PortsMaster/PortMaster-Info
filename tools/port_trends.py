@@ -39,7 +39,9 @@ PORTS_FILE = ROOT / 'ports.json'
 SHELVES_FILE = ROOT / 'discover_shelves.json'
 
 ## What a ranked shelf can rank by: port_trends.json's numbers for each port.
-SHELF_FIELDS = ('trend', 'new', 'd7', 'd30', 'total')
+SHELF_FIELDS = ('trend', 'new', 'd7', 'd30', 'total', 'added', 'updated')
+## Fields devices rank by the port's own dates (newest first) instead of port_trends.json's numbers.
+SHELF_DATE_FIELDS = ('added', 'updated')
 HISTORY_FILE = ROOT / 'port_stats_history.json'
 TRENDS_FILE = ROOT / 'port_trends.json'
 
@@ -594,6 +596,14 @@ def print_shelves(shelves, scores, ports_json, rows=10):
             return True
 
         print(f"{shelf['name']} ({shelf['id']}): {shelf['description']}")
+        if shelf.get('field') in SHELF_DATE_FIELDS:
+            key = 'date_' + shelf['field']
+            dated = sorted((name for name in ports if matches(name)),
+                           key=lambda name: ports[name].get('source', {}).get(key) or '', reverse=True)
+            for rank, name in enumerate(dated[:rows], 1):
+                print(f"  {rank:2}. {port_attr(ports.get(name, {}), 'title', name)[:34]:34} {key}={ports[name].get('source', {}).get(key)}")
+            continue
+
         if 'ports' in shelf:
             for rank, name in enumerate(shelf['ports'][:rows], 1):
                 print(f"  {rank:2}. {port_attr(ports.get(name, {}), 'title', name)}")
