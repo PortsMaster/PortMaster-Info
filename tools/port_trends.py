@@ -12,8 +12,9 @@ got over the last few weeks (port_stats_history.json), and from it writes:
 featured_ports.json (the hand-made lists) is not touched: older PortMasters, and themes without a Discover screen,
 keep showing it.
 
-    python3 tools/port_trends.py              # once a day: update everything (does nothing if it already ran today)
+    python3 tools/port_trends.py              # the figures once a day; on later runs only the shelves
     python3 tools/port_trends.py --force      # run even if it already ran today
+    python3 tools/port_trends.py --shelves    # only rebuild the shelves (discover_shelves.json), over today's figures
     python3 tools/port_trends.py --bootstrap  # rebuild the history from the git history of port_stats.json
     python3 tools/port_trends.py --dry-run    # print the charts, write nothing
     python3 tools/port_trends.py --backtest 12  # print the charts as of each of the last 12 Sundays
@@ -567,6 +568,33 @@ def check_sane(scores, history, end, now, old_trends):
 
 
 
+def refresh_shelves(old_trends, ports_json, day):
+    """
+    Rebuild just the shelves (discover_shelves.json) over the figures already in port_trends.json: the figures
+    change once a day, the shelves whenever discover_shelves.json does. `day` is what "requires" check. Writes
+    port_trends.json only when the shelves changed.
+    """
+    scores = old_trends.get('ports') if isinstance(old_trends, dict) else None
+    if not isinstance(scores, dict) or not scores:
+        print("No charts in port_trends.json to put the shelves on yet.", file=sys.stderr)
+        return 1
+
+    try:
+        shelves = build_shelves(scores, ports_json, day)
+    except ShelfError as err:
+        print(f"Not updating the shelves: {err}", file=sys.stderr)
+        return 1
+
+    if shelves == old_trends.get('shelves'):
+        print("The shelves are unchanged.")
+        return 0
+
+    old_trends['shelves'] = shelves
+    write_json(TRENDS_FILE, old_trends, separators=(',', ':'))
+    print(f"Shelves updated: {len(shelves)}.")
+    return 0
+
+
 def trends_json(scores, shelves, end, now):
     return {
         'version': TREND_FORMAT,
@@ -627,6 +655,7 @@ def main():
     parser.add_argument('--bootstrap', action='store_true', help="rebuild the history from git")
     parser.add_argument('--dry-run', action='store_true', help="print the charts, write nothing")
     parser.add_argument('--force', action='store_true', help="run even if it already ran today")
+    parser.add_argument('--shelves', action='store_true', help="only rebuild the shelves, over today's figures")
     parser.add_argument('--backtest', type=int, metavar='WEEKS', help="print the charts as of the last WEEKS Sundays")
     args = parser.parse_args()
 
@@ -650,9 +679,10 @@ def main():
     snapshot_time = stats_snapshot_time()
     end = snapshot_time.date()
 
-    if not (args.force or args.bootstrap or args.dry_run) and old_trends.get('as_of') == end.isoformat():
-        print(f"Charts for {end} are already made.")
-        return 0
+    ## The figures once a day; the shelves on every other run (and with --shelves), so a change to
+    ## discover_shelves.json shows without waiting for the next day.
+    if args.shelves or (not (args.force or args.bootstrap or args.dry_run) and old_trends.get('as_of') == end.isoformat()):
+        return refresh_shelves(old_trends, ports_json, now.date())
 
     if args.bootstrap:
         print("Rebuilding the history from git.")

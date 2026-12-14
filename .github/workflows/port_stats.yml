@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# One job at a time pushes port_trends.json (see discover_shelves.yml).
+concurrency:
+  group: port-trends
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -39,8 +44,8 @@ jobs:
       - name: push changes
         run: git push origin HEAD:main
 
-      # Once a day (the first run after midnight UTC): the download charts and the generated featured lists.
-      # After the stats are pushed, so a failed sanity check fails the job without losing them.
+      # The download figures once a day (the first run after midnight UTC); on the other runs only the shelves
+      # (discover_shelves.json). After the stats are pushed, so a failed sanity check fails the job without losing them.
       - name: update port trends
         run: python tools/port_trends.py
 
