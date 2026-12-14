@@ -51,8 +51,10 @@ Any entry can have an `id` (default: made from its name) and **`requires`**, con
 `[["date.month", "==", 2], ["date.day", ">=", 8], ["date.day", "<=", 18]]`. Values: `date.year`, `date.month`,
 `date.day`, `date.weekday` (1 Monday .. 7 Sunday). Operators: `==`, `!=`, `<`, `<=`, `>`, `>=`, `in` (a list).
 
-An entry with a mistake is skipped with a warning; the others still publish. Changes show on devices after the next
-daily run (or `python3 tools/port_trends.py --force`; `--dry-run` shows the shelves and any warnings).
+An entry with a mistake is skipped with a warning; the others still publish. A change to `discover_shelves.json`
+is published within minutes (the `discover_shelves` workflow rebuilds just the shelves, over today's figures), and
+every port_stats run does the same; the download figures themselves update once a day. Locally:
+`python3 tools/port_trends.py --shelves`; `--dry-run` shows the shelves and any warnings.
 To add a Port of the Month, put it first in the `potm` shelf's `ports`.
 
 `featured_ports.json` is not touched: older PortMasters and themes without a Discover screen show those lists.

@@ -1,0 +1,42 @@
+name: Update Discover shelves
+
+# discover_shelves.json changed: rebuild port_trends.json's shelves straight away, over today's figures,
+# instead of waiting for the next port_stats run.
+on:
+  push:
+    branches: [ main ]
+    paths: [ discover_shelves.json ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: port-trends
+  cancel-in-progress: false
+
+jobs:
+  shelves:
+    runs-on: ubuntu-latest
+    steps:
+
+      - name: checkout repo content
+        uses: actions/checkout@v4
+
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: update the shelves
+        run: python tools/port_trends.py --shelves
+
+      - name: commit and push
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add port_trends.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Discover shelves"
+          git pull --rebase origin main
+          git push origin HEAD:main
