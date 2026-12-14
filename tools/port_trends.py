@@ -488,7 +488,7 @@ def build_shelf(entry, scores, ports_json, values):
         known = ports_json.get('ports', {})
         ports = []
         for port_name in entry['ports']:
-            if port_name in known and port_name not in ports:
+            if isinstance(port_name, str) and port_name in known and port_name not in ports:
                 ports.append(port_name)
             else:
                 print(f"Warning: shelf {shelf_id}: unknown or repeated port {port_name!r}", file=sys.stderr)
@@ -535,7 +535,8 @@ def build_shelves(scores, ports_json, end):
     for number, entry in enumerate(entries, 1):
         try:
             shelves.extend(build_shelf(entry, scores, ports_json, values))
-        except ShelfError as err:
+        ## A mistake in one shelf (a ShelfError, or a value of the wrong type it didn't check) skips just that one.
+        except (ShelfError, TypeError, ValueError, KeyError, AttributeError) as err:
             label = entry.get('id') or entry.get('name') if isinstance(entry, dict) else None
             print(f"Warning: {SHELVES_FILE.name} shelf {number} ({label}): skipped, {err}", file=sys.stderr)
 
