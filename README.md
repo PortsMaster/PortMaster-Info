@@ -35,6 +35,24 @@ ports it can run. Change the shelves here and every new PortMaster shows them, n
 - Top This Month / genre shelves: downloads in the last 30 days. All-Time: total downloads. (No weekly list: at
   the top, a week's and a month's downloads rank the same ports; Trending covers the week.)
 
+Hand-made shelves go in `discover/`, one JSON file each (the file's name is the shelf's id):
+
+```json
+{
+    "name": "Port of the Month",
+    "description": "PortMaster's Port of the Month picks, newest first.",
+    "position": 1,
+    "ports": ["rollingbird.zip", "growseedpinball.zip", "..."]
+}
+```
+
+- `position`: where the shelf goes among the others; 0 is the top.
+- `months` (optional, 1-12): only shown in those months, eg `[10]` for Halloween, `[12]` for Christmas.
+- `ports`: shown in this order, filtered to what each device can run. A shelf with none isn't shown.
+
+To add a Port of the Month, put it first in `discover/potm.json`. The change shows on devices after the next daily
+run (or run `python3 tools/port_trends.py --force`).
+
 `featured_ports.json` is not touched: older PortMasters and themes without a Discover screen show those lists.
 
 It won't publish if the figures look broken (few ports with downloads, data older than 3 days, a 70% drop in a

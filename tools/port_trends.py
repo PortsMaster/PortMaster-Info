@@ -34,6 +34,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 STATS_FILE = ROOT / 'port_stats.json'
 PORTS_FILE = ROOT / 'ports.json'
+## Hand-made shelves (Port of the Month, seasonal ones): one JSON file each, see custom_shelves().
+DISCOVER_DIR = ROOT / 'discover'
 HISTORY_FILE = ROOT / 'port_stats_history.json'
 TRENDS_FILE = ROOT / 'port_trends.json'
 
@@ -377,11 +379,60 @@ def top(scores, key, length=LIST_LENGTH, only=None):
     return [name for _, name in picked[:length]]
 
 
-def build_shelves(scores, ports_json):
+def custom_shelves(ports_json, end):
     """
-    The Discover screen's shelves, in order: {"id", "name", "description", "field", "filters"}. A GUI ranks the ports
-    the device can run by `field` (a port_trends.json number, highest first), keeping those that match every one of
-    `filters` (PortMaster's port filters: a genre, 'rtr', '!rtr'). Genre shelves only for genres with enough ports.
+    The hand-made shelves in discover/*.json, as (position, shelf). Each file is one shelf, its id the file's name:
+
+        {"name": "Port of the Month", "description": "...", "position": 1, "months": [10], "ports": ["rota.zip", ...]}
+
+    position: where it goes among the shelves (0 is the top). months (optional, 1-12): only shown in those months,
+    for seasonal shelves. ports: shown in this order. Ports not in ports.json are left out (with a warning); a shelf
+    with none, or out of its months, isn't shown.
+    """
+    known = ports_json.get('ports', {})
+    result = []
+    for shelf_file in sorted(DISCOVER_DIR.glob('*.json')) if DISCOVER_DIR.is_dir() else []:
+        try:
+            data = json.loads(shelf_file.read_text())
+        except ValueError as err:
+            print(f"Warning: {shelf_file.name}: not valid json: {err}", file=sys.stderr)
+            continue
+
+        if not isinstance(data, dict) or not isinstance(data.get('name'), str) or not isinstance(data.get('ports'), list):
+            print(f"Warning: {shelf_file.name}: needs a \"name\" and a \"ports\" list", file=sys.stderr)
+            continue
+
+        months = data.get('months')
+        if isinstance(months, list) and months and end.month not in months:
+            continue
+
+        ports = []
+        for port_name in data['ports']:
+            if port_name in known and port_name not in ports:
+                ports.append(port_name)
+            else:
+                print(f"Warning: {shelf_file.name}: unknown or repeated port {port_name!r}", file=sys.stderr)
+
+        if not ports:
+            continue
+
+        position = data.get('position', 0)
+        result.append((position if isinstance(position, int) else 0, {
+            'id': shelf_file.stem,
+            'name': data['name'],
+            'description': data.get('description', "") if isinstance(data.get('description'), str) else "",
+            'ports': ports,
+            }))
+
+    return result
+
+
+def build_shelves(scores, ports_json, end):
+    """
+    The Discover screen's shelves, in order. Ranked ones: {"id", "name", "description", "field", "filters"}: a GUI
+    ranks the ports the device can run by `field` (a port_trends.json number, highest first), keeping those that
+    match every one of `filters` (PortMaster's port filters: a genre, 'rtr', '!rtr'). Genre shelves only for genres
+    with enough ports. Hand-made ones (custom_shelves): {"id", "name", "description", "ports"}, in that order.
     """
     ports = ports_json.get('ports', {})
     shelves = [
@@ -401,6 +452,9 @@ def build_shelves(scores, ports_json):
                 'id': f'genre-{genre}', 'name': name,
                 'description': f"The most downloaded {phrase} in the last 30 days.",
                 'field': 'd30', 'filters': [genre]})
+
+    for position, shelf in sorted(custom_shelves(ports_json, end), key=lambda item: item[0]):
+        shelves.insert(max(0, min(position, len(shelves))), shelf)
 
     return shelves
 
@@ -459,6 +513,11 @@ def print_shelves(shelves, scores, ports_json, rows=10):
             return True
 
         print(f"{shelf['name']} ({shelf['id']}): {shelf['description']}")
+        if 'ports' in shelf:
+            for rank, name in enumerate(shelf['ports'][:rows], 1):
+                print(f"  {rank:2}. {port_attr(ports.get(name, {}), 'title', name)}")
+            continue
+
         for rank, name in enumerate(top(scores, shelf['field'], length=rows, only=matches), 1):
             title = port_attr(ports.get(name, {}), 'title', name)
             entry = scores[name]
@@ -492,7 +551,7 @@ def main():
             end = sunday - datetime.timedelta(days=7 * week)
             scores = compute_scores(history, ports_json, totals, end)
             print(f"===== As of {end} =====")
-            shelves = build_shelves(scores, ports_json)
+            shelves = build_shelves(scores, ports_json, end)
             print_shelves([shelf for shelf in shelves if shelf['id'] in ('trending', 'new', 'month')], scores, ports_json)
         return 0
 
@@ -514,7 +573,7 @@ def main():
     trim_history(history, KEEP_DAYS)
 
     scores = compute_scores(history, ports_json, counts, end)
-    shelves = build_shelves(scores, ports_json)
+    shelves = build_shelves(scores, ports_json, end)
 
     if args.dry_run:
         print(f"Charts as of {end} (history {history['start']}, {history['days']} days):")

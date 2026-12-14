@@ -1,0 +1,9 @@
+{
+    "name": "Christmas",
+    "description": "Festive ports for the holidays.",
+    "position": 0,
+    "months": [
+        12
+    ],
+    "ports": []
+}

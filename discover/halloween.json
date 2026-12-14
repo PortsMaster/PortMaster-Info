@@ -1,0 +1,9 @@
+{
+    "name": "Halloween",
+    "description": "Spooky ports for Halloween.",
+    "position": 0,
+    "months": [
+        10
+    ],
+    "ports": []
+}
