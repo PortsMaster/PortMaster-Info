@@ -1,10 +1,57 @@
 {
     "shelves": [
         {
-            "id": "christmas"
+            "id": "christmas",
+            "name": "Christmas",
+            "description": "Festive ports for the holidays.",
+            "requires": [
+                [
+                    "date.month",
+                    "==",
+                    12
+                ]
+            ],
+            "ports": [
+                "santassurprise.zip",
+                "streetsofclaus.zip",
+                "thedeathofsanta.zip",
+                "hyperprincesspitch.zip",
+                "snowmanstack.zip",
+                "snowyland.zip"
+            ]
         },
         {
-            "id": "halloween"
+            "id": "halloween",
+            "name": "Halloween",
+            "description": "Spooky ports for Halloween.",
+            "requires": [
+                [
+                    "date.month",
+                    "==",
+                    10
+                ]
+            ],
+            "ports": [
+                "halloweenforever.zip",
+                "spooky.zip",
+                "halloween3d.zip",
+                "thestarlitescape.zip",
+                "cutefamehalloweenbash.zip",
+                "spookynakki.zip",
+                "floraandfang.zip",
+                "boni.zip",
+                "ghostris.zip",
+                "vampiregarden.zip",
+                "castlevaniatales.zip",
+                "simonsqrev.zip",
+                "toziuha.zip",
+                "hoopervania.zip",
+                "draculatower.zip",
+                "ghosttrap.zip",
+                "nightmareframes.zip",
+                "eveofthedead.zip",
+                "plantsvszombiesnd.zip"
+            ]
         },
         {
             "id": "trending",
@@ -13,7 +60,36 @@
             "field": "trend"
         },
         {
-            "id": "potm"
+            "id": "potm",
+            "name": "Port of the Month",
+            "description": "PortMaster's Port of the Month picks, newest first.",
+            "ports": [
+                "rollingbird.zip",
+                "growseedpinball.zip",
+                "2048plus.zip",
+                "urguys.zip",
+                "criticalcore2.zip",
+                "orbo.zip",
+                "dragondragonfirefire.zip",
+                "barhop.zip",
+                "superpentagon.zip",
+                "supercratebox.zip",
+                "pullywog.zip",
+                "blockamokremix.zip",
+                "cromagrally.zip",
+                "curseball.zip",
+                "tumikifighters.zip",
+                "parsec47.zip",
+                "fridaynightfunkin.zip",
+                "vortexion.zip",
+                "vvvvvv.zip",
+                "operius.zip",
+                "help.no.brake.zip",
+                "cceleste.zip",
+                "2048.zip",
+                "apotris.zip",
+                "rota.zip"
+            ]
         },
         {
             "id": "new",
