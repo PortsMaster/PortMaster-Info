@@ -453,7 +453,8 @@ def build_shelves(scores, ports_json, end):
                 'description': f"The most downloaded {phrase} in the last 30 days.",
                 'field': 'd30', 'filters': [genre]})
 
-    for position, shelf in sorted(custom_shelves(ports_json, end), key=lambda item: item[0]):
+    ## Positions count among the ranked shelves: inserted highest first, so one doesn't move the next.
+    for position, shelf in sorted(custom_shelves(ports_json, end), key=lambda item: item[0], reverse=True):
         shelves.insert(max(0, min(position, len(shelves))), shelf)
 
     return shelves

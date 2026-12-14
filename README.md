@@ -46,7 +46,7 @@ Hand-made shelves go in `discover/`, one JSON file each (the file's name is the 
 }
 ```
 
-- `position`: where the shelf goes among the others; 0 is the top.
+- `position`: where the shelf goes among the ranked shelves (Trending, New & Popular, ...); 0 is the top, 1 is after Trending.
 - `months` (optional, 1-12): only shown in those months, eg `[10]` for Halloween, `[12]` for Christmas.
 - `ports`: shown in this order, filtered to what each device can run. A shelf with none isn't shown.
 
