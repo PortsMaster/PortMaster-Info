@@ -5,5 +5,12 @@
     "months": [
         12
     ],
-    "ports": []
+    "ports": [
+        "santassurprise.zip",
+        "streetsofclaus.zip",
+        "thedeathofsanta.zip",
+        "hyperprincesspitch.zip",
+        "snowmanstack.zip",
+        "snowyland.zip"
+    ]
 }
