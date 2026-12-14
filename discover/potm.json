@@ -1,7 +1,6 @@
 {
     "name": "Port of the Month",
     "description": "PortMaster's Port of the Month picks, newest first.",
-    "position": 1,
     "ports": [
         "rollingbird.zip",
         "growseedpinball.zip",

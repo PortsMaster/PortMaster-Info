@@ -35,23 +35,35 @@ ports it can run. Change the shelves here and every new PortMaster shows them, n
 - Top This Month / genre shelves: downloads in the last 30 days. All-Time: total downloads. (No weekly list: at
   the top, a week's and a month's downloads rank the same ports; Trending covers the week.)
 
-Hand-made shelves go in `discover/`, one JSON file each (the file's name is the shelf's id):
+### Editing the shelves
 
-```json
-{
-    "name": "Port of the Month",
-    "description": "PortMaster's Port of the Month picks, newest first.",
-    "position": 1,
-    "ports": ["rollingbird.zip", "growseedpinball.zip", "..."]
-}
-```
+Everything the Discover screen shows is in `discover/`. **`discover/shelves.json`** lists the shelves in order;
+each entry is one of:
 
-- `position`: where the shelf goes among the ranked shelves (Trending, New & Popular, ...); 0 is the top, 1 is after Trending.
-- `months` (optional, 1-12): only shown in those months, eg `[10]` for Halloween, `[12]` for Christmas.
-- `ports`: shown in this order, filtered to what each device can run. A shelf with none isn't shown.
+- **Ranked**: the ports each device can run, best first.
+  `{"id": "month", "name": "Top This Month", "description": "...", "field": "d30", "filters": ["rtr"]}`.
+  `field` is what to rank by: `trend`, `new` (new ports' downloads a day), `d7`, `d30` or `total`. `filters`
+  (optional) are PortMaster's port filters, all of which a port must match: a genre, `rtr`, `!rtr`.
+- **Genres**: a ranked shelf for each genre listed.
+  `{"id": "genres", "field": "d30", "min_ports": 5, "genres": {"action": {"name": "Action", "description": "..."}}}`.
+  A genre with fewer than `min_ports` ports with downloads isn't shown.
+- **Hand-made**: `{"id": "potm"}` alone. The shelf is `discover/potm.json`:
 
-To add a Port of the Month, put it first in `discover/potm.json`. The change shows on devices after the next daily
-run (or run `python3 tools/port_trends.py --force`).
+  ```json
+  {
+      "name": "Port of the Month",
+      "description": "PortMaster's Port of the Month picks, newest first.",
+      "ports": ["rollingbird.zip", "growseedpinball.zip", "..."]
+  }
+  ```
+
+  `ports` are shown in this order, filtered to what each device can run. `months` (optional, 1-12) shows it only
+  in those months: `[10]` for Halloween, `[12]` for Christmas. An empty one isn't shown.
+
+To add a Port of the Month, put it first in `discover/potm.json`. Changes show on devices after the next daily run
+(or `python3 tools/port_trends.py --force`). PortMaster translates the names and descriptions it knows; an edited
+one shows as written. If `shelves.json` or a shelf file it lists can't be read, nothing is published and yesterday's
+`port_trends.json` stays (`--dry-run` says why).
 
 `featured_ports.json` is not touched: older PortMasters and themes without a Discover screen show those lists.
 

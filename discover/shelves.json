@@ -1,0 +1,109 @@
+{
+    "shelves": [
+        {
+            "id": "christmas"
+        },
+        {
+            "id": "halloween"
+        },
+        {
+            "id": "trending",
+            "name": "Trending",
+            "description": "Top trending ports in the last 7 days.",
+            "field": "trend"
+        },
+        {
+            "id": "potm"
+        },
+        {
+            "id": "new",
+            "name": "New & Popular",
+            "description": "The most downloaded new ports from the last 45 days.",
+            "field": "new"
+        },
+        {
+            "id": "month",
+            "name": "Top This Month",
+            "description": "The most downloaded ports in the last 30 days.",
+            "field": "d30"
+        },
+        {
+            "id": "rtr",
+            "name": "Top Ready to Run",
+            "description": "Popular ports that need no game files.",
+            "field": "d30",
+            "filters": [
+                "rtr"
+            ]
+        },
+        {
+            "id": "all-time",
+            "name": "All-Time Top",
+            "description": "The most downloaded ports ever.",
+            "field": "total"
+        },
+        {
+            "id": "genres",
+            "field": "d30",
+            "min_ports": 5,
+            "genres": {
+                "action": {
+                    "name": "Action",
+                    "description": "The most downloaded action games in the last 30 days."
+                },
+                "platformer": {
+                    "name": "Platformers",
+                    "description": "The most downloaded platformers in the last 30 days."
+                },
+                "arcade": {
+                    "name": "Arcade",
+                    "description": "The most downloaded arcade games in the last 30 days."
+                },
+                "adventure": {
+                    "name": "Adventure",
+                    "description": "The most downloaded adventures in the last 30 days."
+                },
+                "puzzle": {
+                    "name": "Puzzle",
+                    "description": "The most downloaded puzzle games in the last 30 days."
+                },
+                "rpg": {
+                    "name": "RPGs",
+                    "description": "The most downloaded RPGs in the last 30 days."
+                },
+                "strategy": {
+                    "name": "Strategy",
+                    "description": "The most downloaded strategy games in the last 30 days."
+                },
+                "fps": {
+                    "name": "First-Person Shooters",
+                    "description": "The most downloaded first-person shooters in the last 30 days."
+                },
+                "racing": {
+                    "name": "Racing",
+                    "description": "The most downloaded racing games in the last 30 days."
+                },
+                "simulation": {
+                    "name": "Simulation",
+                    "description": "The most downloaded simulation games in the last 30 days."
+                },
+                "sports": {
+                    "name": "Sports",
+                    "description": "The most downloaded sports games in the last 30 days."
+                },
+                "visual novel": {
+                    "name": "Visual Novels",
+                    "description": "The most downloaded visual novels in the last 30 days."
+                },
+                "casino/card": {
+                    "name": "Cards & Casino",
+                    "description": "The most downloaded card and casino games in the last 30 days."
+                },
+                "rhythm": {
+                    "name": "Rhythm",
+                    "description": "The most downloaded rhythm games in the last 30 days."
+                }
+            }
+        }
+    ]
+}

@@ -34,8 +34,13 @@ ROOT = Path(__file__).resolve().parent.parent
 
 STATS_FILE = ROOT / 'port_stats.json'
 PORTS_FILE = ROOT / 'ports.json'
-## Hand-made shelves (Port of the Month, seasonal ones): one JSON file each, see custom_shelves().
+## The Discover screen's shelves: discover/shelves.json (their order and what each shows), and a file for each
+## hand-made one (Port of the Month, seasonal ones). See build_shelves().
 DISCOVER_DIR = ROOT / 'discover'
+SHELVES_FILE = DISCOVER_DIR / 'shelves.json'
+
+## What a ranked shelf can rank by: port_trends.json's numbers for each port.
+SHELF_FIELDS = ('trend', 'new', 'd7', 'd30', 'total')
 HISTORY_FILE = ROOT / 'port_stats_history.json'
 TRENDS_FILE = ROOT / 'port_trends.json'
 
@@ -57,8 +62,6 @@ TREND_MIN_RECENT = 70
 ## New & popular: ports added in the last NEW_DAYS days.
 NEW_DAYS = 45
 
-## A genre shelf needs at least this many ports with downloads this month.
-GENRE_MIN_PORTS = 5
 
 ## Sanity checks before anything is written (see check_sane).
 MIN_PORTS_WITH_DOWNLOADS = 200
@@ -66,24 +69,6 @@ MAX_DATA_AGE_DAYS = 3
 MAX_WEEKLY_DROP = 0.7
 
 TREND_FORMAT = 1
-
-GENRES = {
-    ## genre: (shelf name, what the description calls them)
-    'action':       ("Action", "action games"),
-    'platformer':   ("Platformers", "platformers"),
-    'arcade':       ("Arcade", "arcade games"),
-    'adventure':    ("Adventure", "adventures"),
-    'puzzle':       ("Puzzle", "puzzle games"),
-    'rpg':          ("RPGs", "RPGs"),
-    'strategy':     ("Strategy", "strategy games"),
-    'fps':          ("First-Person Shooters", "first-person shooters"),
-    'racing':       ("Racing", "racing games"),
-    'simulation':   ("Simulation", "simulation games"),
-    'sports':       ("Sports", "sports games"),
-    'visual novel': ("Visual Novels", "visual novels"),
-    'casino/card':  ("Cards & Casino", "card and casino games"),
-    'rhythm':       ("Rhythm", "rhythm games"),
-    }
 
 ## Dates and times.
 
@@ -379,49 +364,88 @@ def top(scores, key, length=LIST_LENGTH, only=None):
     return [name for _, name in picked[:length]]
 
 
-def custom_shelves(ports_json, end):
-    """
-    The hand-made shelves in discover/*.json, as (position, shelf). Each file is one shelf, its id the file's name:
+class ShelfError(Exception):
+    pass
 
-        {"name": "Port of the Month", "description": "...", "position": 1, "months": [10], "ports": ["rota.zip", ...]}
 
-    position: where it goes among the shelves (0 is the top). months (optional, 1-12): only shown in those months,
-    for seasonal shelves. ports: shown in this order. Ports not in ports.json are left out (with a warning); a shelf
-    with none, or out of its months, isn't shown.
+def hand_made_shelf(shelf_id, ports_json, end):
     """
+    discover/<id>.json, a hand-made shelf, or None when it isn't shown (out of its months, or no ports):
+
+        {"name": "Port of the Month", "description": "...", "months": [10], "ports": ["rota.zip", ...]}
+
+    months (optional, 1-12): only shown in those months, for seasonal shelves. ports: shown in this order; ones not
+    in ports.json are left out (with a warning).
+    """
+    shelf_file = DISCOVER_DIR / f"{shelf_id}.json"
+    try:
+        data = json.loads(shelf_file.read_text())
+    except (OSError, ValueError) as err:
+        raise ShelfError(f"{shelf_file.name}: {err}")
+
+    if not isinstance(data, dict) or not isinstance(data.get('name'), str) or not isinstance(data.get('ports'), list):
+        raise ShelfError(f"{shelf_file.name}: needs a \"name\" and a \"ports\" list")
+
+    months = data.get('months')
+    if isinstance(months, list) and months and end.month not in months:
+        return None
+
     known = ports_json.get('ports', {})
+    ports = []
+    for port_name in data['ports']:
+        if port_name in known and port_name not in ports:
+            ports.append(port_name)
+        else:
+            print(f"Warning: {shelf_file.name}: unknown or repeated port {port_name!r}", file=sys.stderr)
+
+    if not ports:
+        return None
+
+    description = data.get('description')
+    return {
+        'id': shelf_id,
+        'name': data['name'],
+        'description': description if isinstance(description, str) else "",
+        'ports': ports,
+        }
+
+
+def ranked_shelf(entry):
+    if entry.get('field') not in SHELF_FIELDS:
+        raise ShelfError(f"shelf {entry.get('id')!r}: \"field\" must be one of {', '.join(SHELF_FIELDS)}")
+
+    shelf = {
+        'id': entry['id'],
+        'name': entry.get('name') or entry['id'],
+        'description': entry.get('description', ""),
+        'field': entry['field'],
+        }
+    if entry.get('filters'):
+        shelf['filters'] = list(entry['filters'])
+
+    return shelf
+
+
+def genre_shelves(entry, scores, ports_json):
+    """One ranked shelf per genre in the entry's "genres" ({genre: {"name", "description"}}), for each genre with at
+    least "min_ports" ports with a score: ids "genre-<genre>", ranked by the entry's "field"."""
+    ports = ports_json.get('ports', {})
+    field = entry.get('field', 'd30')
+    min_ports = entry.get('min_ports', 5)
     result = []
-    for shelf_file in sorted(DISCOVER_DIR.glob('*.json')) if DISCOVER_DIR.is_dir() else []:
-        try:
-            data = json.loads(shelf_file.read_text())
-        except ValueError as err:
-            print(f"Warning: {shelf_file.name}: not valid json: {err}", file=sys.stderr)
+    for genre, info in (entry.get('genres') or {}).items():
+        def in_genre(port_name, genre=genre):
+            return genre in (port_attr(ports.get(port_name, {}), 'genres') or [])
+
+        if len(top(scores, field, only=in_genre)) < min_ports:
             continue
 
-        if not isinstance(data, dict) or not isinstance(data.get('name'), str) or not isinstance(data.get('ports'), list):
-            print(f"Warning: {shelf_file.name}: needs a \"name\" and a \"ports\" list", file=sys.stderr)
-            continue
-
-        months = data.get('months')
-        if isinstance(months, list) and months and end.month not in months:
-            continue
-
-        ports = []
-        for port_name in data['ports']:
-            if port_name in known and port_name not in ports:
-                ports.append(port_name)
-            else:
-                print(f"Warning: {shelf_file.name}: unknown or repeated port {port_name!r}", file=sys.stderr)
-
-        if not ports:
-            continue
-
-        position = data.get('position', 0)
-        result.append((position if isinstance(position, int) else 0, {
-            'id': shelf_file.stem,
-            'name': data['name'],
-            'description': data.get('description', "") if isinstance(data.get('description'), str) else "",
-            'ports': ports,
+        result.append(ranked_shelf({
+            'id': f"genre-{genre}",
+            'name': info.get('name', genre),
+            'description': info.get('description', ""),
+            'field': field,
+            'filters': [genre] + list(entry.get('filters') or []),
             }))
 
     return result
@@ -429,33 +453,42 @@ def custom_shelves(ports_json, end):
 
 def build_shelves(scores, ports_json, end):
     """
-    The Discover screen's shelves, in order. Ranked ones: {"id", "name", "description", "field", "filters"}: a GUI
-    ranks the ports the device can run by `field` (a port_trends.json number, highest first), keeping those that
-    match every one of `filters` (PortMaster's port filters: a genre, 'rtr', '!rtr'). Genre shelves only for genres
-    with enough ports. Hand-made ones (custom_shelves): {"id", "name", "description", "ports"}, in that order.
+    The Discover screen's shelves, in discover/shelves.json's order. Each of its entries is one of:
+
+    - ranked: {"id", "name", "description", "field", "filters"}: a GUI ranks the ports the device can run by `field`
+      (a port_trends.json number, highest first), keeping those that match every one of `filters` (PortMaster's port
+      filters: a genre, 'rtr', '!rtr').
+    - genres: {"id", "field", "min_ports", "genres": {genre: {"name", "description"}}}: a ranked shelf per genre.
+    - hand-made: {"id"} alone: discover/<id>.json (hand_made_shelf), shown as {"id", "name", "description", "ports"}.
+
+    Raises ShelfError when shelves.json (or a shelf file) can't be used, so nothing is published.
     """
-    ports = ports_json.get('ports', {})
-    shelves = [
-        {'id': 'trending', 'name': "Trending", 'description': "Top trending ports in the last 7 days.", 'field': 'trend'},
-        {'id': 'new', 'name': "New & Popular", 'description': f"The most downloaded new ports from the last {NEW_DAYS} days.", 'field': 'new'},
-        {'id': 'month', 'name': "Top This Month", 'description': "The most downloaded ports in the last 30 days.", 'field': 'd30'},
-        {'id': 'rtr', 'name': "Top Ready to Run", 'description': "Popular ports that need no game files.", 'field': 'd30', 'filters': ['rtr']},
-        {'id': 'all-time', 'name': "All-Time Top", 'description': "The most downloaded ports ever.", 'field': 'total'},
-        ]
+    try:
+        entries = json.loads(SHELVES_FILE.read_text()).get('shelves')
+    except (OSError, ValueError, AttributeError) as err:
+        raise ShelfError(f"{SHELVES_FILE.name}: {err}")
 
-    for genre, (name, phrase) in GENRES.items():
-        def in_genre(port_name, genre=genre):
-            return genre in (port_attr(ports.get(port_name, {}), 'genres') or [])
+    if not isinstance(entries, list):
+        raise ShelfError(f"{SHELVES_FILE.name}: needs a \"shelves\" list")
 
-        if len(top(scores, 'd30', only=in_genre)) >= GENRE_MIN_PORTS:
-            shelves.append({
-                'id': f'genre-{genre}', 'name': name,
-                'description': f"The most downloaded {phrase} in the last 30 days.",
-                'field': 'd30', 'filters': [genre]})
+    shelves = []
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get('id'), str):
+            raise ShelfError(f"{SHELVES_FILE.name}: every shelf needs an \"id\": {entry!r}")
 
-    ## Positions count among the ranked shelves: inserted highest first, so one doesn't move the next.
-    for position, shelf in sorted(custom_shelves(ports_json, end), key=lambda item: item[0], reverse=True):
-        shelves.insert(max(0, min(position, len(shelves))), shelf)
+        if 'genres' in entry:
+            shelves.extend(genre_shelves(entry, scores, ports_json))
+        elif 'field' in entry:
+            shelves.append(ranked_shelf(entry))
+        else:
+            shelf = hand_made_shelf(entry['id'], ports_json, end)
+            if shelf is not None:
+                shelves.append(shelf)
+
+    listed = {entry['id'] for entry in entries}
+    for shelf_file in sorted(DISCOVER_DIR.glob('*.json')):
+        if shelf_file != SHELVES_FILE and shelf_file.stem not in listed:
+            print(f"Warning: {shelf_file.name} isn't in {SHELVES_FILE.name}, so it isn't shown", file=sys.stderr)
 
     return shelves
 
@@ -574,18 +607,22 @@ def main():
     trim_history(history, KEEP_DAYS)
 
     scores = compute_scores(history, ports_json, counts, end)
-    shelves = build_shelves(scores, ports_json, end)
+    try:
+        shelves = build_shelves(scores, ports_json, end)
+        shelf_problem = None
+    except ShelfError as err:
+        shelves, shelf_problem = [], f"the shelves: {err}"
 
     if args.dry_run:
         print(f"Charts as of {end} (history {history['start']}, {history['days']} days):")
         print_shelves(shelves, scores, ports_json)
-        for problem in check_sane(scores, history, end, now, old_trends):
+        for problem in check_sane(scores, history, end, now, old_trends) + ([shelf_problem] if shelf_problem else []):
             print(f"Would not publish: {problem}")
         return 0
 
     write_json(HISTORY_FILE, history, separators=(',', ':'), sort_keys=True)
 
-    problems = check_sane(scores, history, end, now, old_trends)
+    problems = check_sane(scores, history, end, now, old_trends) + ([shelf_problem] if shelf_problem else [])
     if problems:
         for problem in problems:
             print(f"Not publishing the charts: {problem}", file=sys.stderr)
