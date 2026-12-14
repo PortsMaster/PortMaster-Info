@@ -35,6 +35,26 @@ ports it can run. Change the shelves here and every new PortMaster shows them, n
 - Top This Month / genre shelves: downloads in the last 30 days. All-Time: total downloads. (No weekly list: at
   the top, a week's and a month's downloads rank the same ports; Trending covers the week.)
 
+### Editing the shelves
+
+**`discover_shelves.json`** lists every Discover shelf, in order (`{"shelves": [...]}`). Each entry:
+
+- **Ranked**: `{"name", "description", "field", "filters"}`. Devices rank the ports they can run by `field`
+  (`trend`, `new`, `d7`, `d30`, `total`, or `added` / `updated`: newest first), keeping those matching every one of the `filters` (a genre, `rtr`, `!rtr`).
+- **Porter**: `{"name", "description", "porter": "Cebion"}`. That porter's ports, ranked by `field` (default `d30`).
+- **Genres**: `{"genres": {"action": {"name", "description"}, ...}, "field", "min_ports"}`. A ranked shelf for each
+  genre with at least `min_ports` ports.
+- **Hand-made**: `{"name", "description", "ports": [...]}`. These ports in this order (Port of the Month, a style
+  such as Metroidvanias, a season).
+
+Any entry can have an `id` (default: made from its name) and **`requires`**, conditions that must all hold:
+`[["date.month", "==", 2], ["date.day", ">=", 8], ["date.day", "<=", 18]]`. Values: `date.year`, `date.month`,
+`date.day`, `date.weekday` (1 Monday .. 7 Sunday). Operators: `==`, `!=`, `<`, `<=`, `>`, `>=`, `in` (a list).
+
+An entry with a mistake is skipped with a warning; the others still publish. Changes show on devices after the next
+daily run (or `python3 tools/port_trends.py --force`; `--dry-run` shows the shelves and any warnings).
+To add a Port of the Month, put it first in the `potm` shelf's `ports`.
+
 `featured_ports.json` is not touched: older PortMasters and themes without a Discover screen show those lists.
 
 It won't publish if the figures look broken (few ports with downloads, data older than 3 days, a 70% drop in a

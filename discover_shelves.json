@@ -1,0 +1,185 @@
+{
+    "shelves": [
+        {
+            "id": "christmas",
+            "name": "Christmas",
+            "description": "Festive ports for the holidays.",
+            "requires": [
+                [
+                    "date.month",
+                    "==",
+                    12
+                ]
+            ],
+            "ports": [
+                "santassurprise.zip",
+                "streetsofclaus.zip",
+                "thedeathofsanta.zip",
+                "hyperprincesspitch.zip",
+                "snowmanstack.zip",
+                "snowyland.zip"
+            ]
+        },
+        {
+            "id": "halloween",
+            "name": "Halloween",
+            "description": "Spooky ports for Halloween.",
+            "requires": [
+                [
+                    "date.month",
+                    "==",
+                    10
+                ]
+            ],
+            "ports": [
+                "halloweenforever.zip",
+                "spooky.zip",
+                "halloween3d.zip",
+                "thestarlitescape.zip",
+                "cutefamehalloweenbash.zip",
+                "spookynakki.zip",
+                "floraandfang.zip",
+                "boni.zip",
+                "ghostris.zip",
+                "vampiregarden.zip",
+                "castlevaniatales.zip",
+                "simonsqrev.zip",
+                "toziuha.zip",
+                "hoopervania.zip",
+                "draculatower.zip",
+                "ghosttrap.zip",
+                "nightmareframes.zip",
+                "eveofthedead.zip",
+                "plantsvszombiesnd.zip"
+            ]
+        },
+        {
+            "id": "trending",
+            "name": "Trending",
+            "description": "Top trending ports in the last 7 days.",
+            "field": "trend"
+        },
+        {
+            "id": "potm",
+            "name": "Port of the Month",
+            "description": "PortMaster's Port of the Month picks, newest first.",
+            "ports": [
+                "rollingbird.zip",
+                "growseedpinball.zip",
+                "2048plus.zip",
+                "urguys.zip",
+                "criticalcore2.zip",
+                "orbo.zip",
+                "dragondragonfirefire.zip",
+                "barhop.zip",
+                "superpentagon.zip",
+                "supercratebox.zip",
+                "pullywog.zip",
+                "blockamokremix.zip",
+                "cromagrally.zip",
+                "curseball.zip",
+                "tumikifighters.zip",
+                "parsec47.zip",
+                "fridaynightfunkin.zip",
+                "vortexion.zip",
+                "vvvvvv.zip",
+                "operius.zip",
+                "help.no.brake.zip",
+                "cceleste.zip",
+                "2048.zip",
+                "apotris.zip",
+                "rota.zip"
+            ]
+        },
+        {
+            "id": "new",
+            "name": "New & Popular",
+            "description": "The most downloaded new ports from the last 45 days.",
+            "field": "new"
+        },
+        {
+            "id": "month",
+            "name": "Top This Month",
+            "description": "The most downloaded ports in the last 30 days.",
+            "field": "d30"
+        },
+        {
+            "id": "rtr",
+            "name": "Top Ready to Run",
+            "description": "Popular ports that need no game files.",
+            "field": "d30",
+            "filters": [
+                "rtr"
+            ]
+        },
+        {
+            "id": "all-time",
+            "name": "All-Time Top",
+            "description": "The most downloaded ports ever.",
+            "field": "total"
+        },
+        {
+            "id": "genres",
+            "field": "d30",
+            "min_ports": 5,
+            "genres": {
+                "action": {
+                    "name": "Action",
+                    "description": "The most downloaded action games in the last 30 days."
+                },
+                "platformer": {
+                    "name": "Platformers",
+                    "description": "The most downloaded platformers in the last 30 days."
+                },
+                "arcade": {
+                    "name": "Arcade",
+                    "description": "The most downloaded arcade games in the last 30 days."
+                },
+                "adventure": {
+                    "name": "Adventure",
+                    "description": "The most downloaded adventures in the last 30 days."
+                },
+                "puzzle": {
+                    "name": "Puzzle",
+                    "description": "The most downloaded puzzle games in the last 30 days."
+                },
+                "rpg": {
+                    "name": "RPGs",
+                    "description": "The most downloaded RPGs in the last 30 days."
+                },
+                "strategy": {
+                    "name": "Strategy",
+                    "description": "The most downloaded strategy games in the last 30 days."
+                },
+                "fps": {
+                    "name": "First-Person Shooters",
+                    "description": "The most downloaded first-person shooters in the last 30 days."
+                },
+                "racing": {
+                    "name": "Racing",
+                    "description": "The most downloaded racing games in the last 30 days."
+                },
+                "simulation": {
+                    "name": "Simulation",
+                    "description": "The most downloaded simulation games in the last 30 days."
+                },
+                "sports": {
+                    "name": "Sports",
+                    "description": "The most downloaded sports games in the last 30 days."
+                },
+                "visual novel": {
+                    "name": "Visual Novels",
+                    "description": "The most downloaded visual novels in the last 30 days."
+                },
+                "casino/card": {
+                    "name": "Cards & Casino",
+                    "description": "The most downloaded card and casino games in the last 30 days."
+                },
+                "rhythm": {
+                    "name": "Rhythm",
+                    "description": "The most downloaded rhythm games in the last 30 days."
+                }
+            }
+        }
+    ]
+}

@@ -25,6 +25,7 @@ import argparse
 import datetime
 import json
 import math
+import re
 import subprocess
 import sys
 
@@ -34,6 +35,13 @@ ROOT = Path(__file__).resolve().parent.parent
 
 STATS_FILE = ROOT / 'port_stats.json'
 PORTS_FILE = ROOT / 'ports.json'
+## The Discover screen's shelves, in order, and what each shows. See build_shelves().
+SHELVES_FILE = ROOT / 'discover_shelves.json'
+
+## What a ranked shelf can rank by: port_trends.json's numbers for each port.
+SHELF_FIELDS = ('trend', 'new', 'd7', 'd30', 'total', 'added', 'updated')
+## Fields devices rank by the port's own dates (newest first) instead of port_trends.json's numbers.
+SHELF_DATE_FIELDS = ('added', 'updated')
 HISTORY_FILE = ROOT / 'port_stats_history.json'
 TRENDS_FILE = ROOT / 'port_trends.json'
 
@@ -55,8 +63,6 @@ TREND_MIN_RECENT = 70
 ## New & popular: ports added in the last NEW_DAYS days.
 NEW_DAYS = 45
 
-## A genre shelf needs at least this many ports with downloads this month.
-GENRE_MIN_PORTS = 5
 
 ## Sanity checks before anything is written (see check_sane).
 MIN_PORTS_WITH_DOWNLOADS = 200
@@ -64,24 +70,6 @@ MAX_DATA_AGE_DAYS = 3
 MAX_WEEKLY_DROP = 0.7
 
 TREND_FORMAT = 1
-
-GENRES = {
-    ## genre: (shelf name, what the description calls them)
-    'action':       ("Action", "action games"),
-    'platformer':   ("Platformers", "platformers"),
-    'arcade':       ("Arcade", "arcade games"),
-    'adventure':    ("Adventure", "adventures"),
-    'puzzle':       ("Puzzle", "puzzle games"),
-    'rpg':          ("RPGs", "RPGs"),
-    'strategy':     ("Strategy", "strategy games"),
-    'fps':          ("First-Person Shooters", "first-person shooters"),
-    'racing':       ("Racing", "racing games"),
-    'simulation':   ("Simulation", "simulation games"),
-    'sports':       ("Sports", "sports games"),
-    'visual novel': ("Visual Novels", "visual novels"),
-    'casino/card':  ("Cards & Casino", "card and casino games"),
-    'rhythm':       ("Rhythm", "rhythm games"),
-    }
 
 ## Dates and times.
 
@@ -377,30 +365,179 @@ def top(scores, key, length=LIST_LENGTH, only=None):
     return [name for _, name in picked[:length]]
 
 
-def build_shelves(scores, ports_json):
-    """
-    The Discover screen's shelves, in order: {"id", "name", "description", "field", "filters"}. A GUI ranks the ports
-    the device can run by `field` (a port_trends.json number, highest first), keeping those that match every one of
-    `filters` (PortMaster's port filters: a genre, 'rtr', '!rtr'). Genre shelves only for genres with enough ports.
-    """
-    ports = ports_json.get('ports', {})
-    shelves = [
-        {'id': 'trending', 'name': "Trending", 'description': "Top trending ports in the last 7 days.", 'field': 'trend'},
-        {'id': 'new', 'name': "New & Popular", 'description': f"The most downloaded new ports from the last {NEW_DAYS} days.", 'field': 'new'},
-        {'id': 'month', 'name': "Top This Month", 'description': "The most downloaded ports in the last 30 days.", 'field': 'd30'},
-        {'id': 'rtr', 'name': "Top Ready to Run", 'description': "Popular ports that need no game files.", 'field': 'd30', 'filters': ['rtr']},
-        {'id': 'all-time', 'name': "All-Time Top", 'description': "The most downloaded ports ever.", 'field': 'total'},
-        ]
+class ShelfError(Exception):
+    pass
 
-    for genre, (name, phrase) in GENRES.items():
-        def in_genre(port_name, genre=genre):
-            return genre in (port_attr(ports.get(port_name, {}), 'genres') or [])
 
-        if len(top(scores, 'd30', only=in_genre)) >= GENRE_MIN_PORTS:
-            shelves.append({
-                'id': f'genre-{genre}', 'name': name,
-                'description': f"The most downloaded {phrase} in the last 30 days.",
-                'field': 'd30', 'filters': [genre]})
+## "requires" conditions: [value, operator, operand], eg ["date.month", "==", 12].
+SHELF_OPERATORS = {
+    '==': lambda a, b: a == b, '!=': lambda a, b: a != b,
+    '<': lambda a, b: a < b, '<=': lambda a, b: a <= b,
+    '>': lambda a, b: a > b, '>=': lambda a, b: a >= b,
+    'in': lambda a, b: a in b,
+    }
+
+
+def shelf_values(end):
+    """What "requires" conditions can test."""
+    return {
+        'date.year': end.year, 'date.month': end.month, 'date.day': end.day,
+        'date.weekday': end.isoweekday(),  ## 1 Monday .. 7 Sunday
+        }
+
+
+def shelf_number(value):
+    if isinstance(value, list):
+        return [shelf_number(item) for item in value]
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return value
+
+
+def shelf_required(requires, values):
+    """True if every condition holds; ShelfError for one that can't be checked."""
+    for condition in requires or []:
+        if not (isinstance(condition, list) and len(condition) == 3):
+            raise ShelfError(f"a condition must be [value, operator, operand]: {condition!r}")
+
+        name, operator, operand = condition
+        if name not in values:
+            raise ShelfError(f"unknown value {name!r} (one of {', '.join(values)})")
+        if operator not in SHELF_OPERATORS:
+            raise ShelfError(f"unknown operator {operator!r} (one of {' '.join(SHELF_OPERATORS)})")
+
+        try:
+            if not SHELF_OPERATORS[operator](values[name], shelf_number(operand)):
+                return False
+        except TypeError as err:
+            raise ShelfError(f"can't check {condition!r}: {err}")
+
+    return True
+
+
+def ranked_shelf(shelf_id, entry):
+    field = entry.get('field')
+    if field not in SHELF_FIELDS:
+        raise ShelfError(f"\"field\" must be one of {', '.join(SHELF_FIELDS)}")
+
+    filters = entry.get('filters') or []
+    if not isinstance(filters, list) or not all(isinstance(value, str) for value in filters):
+        raise ShelfError("\"filters\" must be a list of text")
+
+    shelf = {'id': shelf_id, 'name': entry['name'], 'description': entry.get('description', ""), 'field': field}
+    if filters:
+        shelf['filters'] = list(filters)
+
+    return shelf
+
+
+def build_shelf(entry, scores, ports_json, values):
+    """
+    The shelves one discover_shelves.json entry makes (a list: a genres entry makes several, a shelf whose
+    "requires" don't hold makes none). Raises ShelfError for an entry that can't be used.
+    """
+    if not isinstance(entry, dict):
+        raise ShelfError("not an object")
+
+    shelf_id = entry.get('id') or name_id(entry.get('name'))
+    if not shelf_id:
+        raise ShelfError("needs an \"id\" or a \"name\"")
+
+    if not shelf_required(entry.get('requires'), values):
+        return []
+
+    if 'genres' in entry:
+        ## A ranked shelf for each genre with enough ports: {"genres": {genre: {"name", "description"}}}.
+        if not isinstance(entry['genres'], dict):
+            raise ShelfError("\"genres\" must be an object")
+
+        ports = ports_json.get('ports', {})
+        field = entry.get('field', 'd30')
+        result = []
+        for genre, info in entry['genres'].items():
+            info = info if isinstance(info, dict) else {}
+
+            def in_genre(port_name, genre=genre):
+                return genre in (port_attr(ports.get(port_name, {}), 'genres') or [])
+
+            if len(top(scores, field, only=in_genre)) < entry.get('min_ports', 5):
+                continue
+
+            result.append(ranked_shelf(f"genre-{genre}", {
+                'name': info.get('name', genre), 'description': info.get('description', ""),
+                'field': field, 'filters': [genre] + list(entry.get('filters') or [])}))
+
+        return result
+
+    if not isinstance(entry.get('name'), str):
+        raise ShelfError("needs a \"name\"")
+
+    if 'porter' in entry:
+        ## A porter's ports, ranked: PortMaster's port filters include porters.
+        if not isinstance(entry['porter'], str):
+            raise ShelfError("\"porter\" must be text")
+        return [ranked_shelf(shelf_id, dict(entry, filters=[entry['porter'].casefold()] + list(entry.get('filters') or []),
+                                            field=entry.get('field', 'd30')))]
+
+    if 'ports' in entry:
+        ## Hand-made: these ports, in this order.
+        if not isinstance(entry['ports'], list):
+            raise ShelfError("\"ports\" must be a list")
+
+        known = ports_json.get('ports', {})
+        ports = []
+        for port_name in entry['ports']:
+            if port_name in known and port_name not in ports:
+                ports.append(port_name)
+            else:
+                print(f"Warning: shelf {shelf_id}: unknown or repeated port {port_name!r}", file=sys.stderr)
+
+        if not ports:
+            return []
+
+        shelf = {'id': shelf_id, 'name': entry['name'], 'description': entry.get('description', ""), 'ports': ports}
+        if entry.get('filters'):
+            shelf['filters'] = list(entry['filters'])
+        return [shelf]
+
+    return [ranked_shelf(shelf_id, entry)]
+
+
+def name_id(name):
+    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-') if isinstance(name, str) else ""
+
+
+def build_shelves(scores, ports_json, end):
+    """
+    The Discover screen's shelves, in discover_shelves.json's order ({"shelves": [entry, ...]}). An entry is:
+
+    - ranked: {"name", "description", "field", "filters"}: devices rank the ports they can run by `field` (trend,
+      new, d7, d30, total), keeping those matching every one of `filters` (port filters: a genre, 'rtr', '!rtr').
+    - porter: {"name", "description", "porter": "..."}: that porter's ports, ranked by `field` (default d30).
+    - genres: {"genres": {genre: {"name", "description"}}, "field", "min_ports"}: a ranked shelf per genre.
+    - hand-made: {"name", "description", "ports": [...]}: those ports in that order.
+
+    Each can have an "id" (default: from its name) and "requires": conditions that must all hold, eg
+    [["date.month", "==", 12]] (values: date.year, date.month, date.day, date.weekday; operators: == != < <= > >= in).
+    An entry with a mistake is skipped with a warning; ShelfError only when the file itself can't be read.
+    """
+    try:
+        entries = json.loads(SHELVES_FILE.read_text()).get('shelves')
+    except (OSError, ValueError, AttributeError) as err:
+        raise ShelfError(f"{SHELVES_FILE.name}: {err}")
+
+    if not isinstance(entries, list):
+        raise ShelfError(f"{SHELVES_FILE.name}: needs a \"shelves\" list")
+
+    values = shelf_values(end)
+    shelves = []
+    for number, entry in enumerate(entries, 1):
+        try:
+            shelves.extend(build_shelf(entry, scores, ports_json, values))
+        except ShelfError as err:
+            label = entry.get('id') or entry.get('name') if isinstance(entry, dict) else None
+            print(f"Warning: {SHELVES_FILE.name} shelf {number} ({label}): skipped, {err}", file=sys.stderr)
 
     return shelves
 
@@ -454,11 +591,24 @@ def print_shelves(shelves, scores, ports_json, rows=10):
                     return False
                 if f == '!rtr' and attr.get('rtr'):
                     return False
-                if f not in ('rtr', '!rtr') and f not in (attr.get('genres') or []):
+                if f not in ('rtr', '!rtr') and f not in (attr.get('genres') or []) and f not in [porter.casefold() for porter in attr.get('porter') or []]:
                     return False
             return True
 
         print(f"{shelf['name']} ({shelf['id']}): {shelf['description']}")
+        if shelf.get('field') in SHELF_DATE_FIELDS:
+            key = 'date_' + shelf['field']
+            dated = sorted((name for name in ports if matches(name)),
+                           key=lambda name: ports[name].get('source', {}).get(key) or '', reverse=True)
+            for rank, name in enumerate(dated[:rows], 1):
+                print(f"  {rank:2}. {port_attr(ports.get(name, {}), 'title', name)[:34]:34} {key}={ports[name].get('source', {}).get(key)}")
+            continue
+
+        if 'ports' in shelf:
+            for rank, name in enumerate(shelf['ports'][:rows], 1):
+                print(f"  {rank:2}. {port_attr(ports.get(name, {}), 'title', name)}")
+            continue
+
         for rank, name in enumerate(top(scores, shelf['field'], length=rows, only=matches), 1):
             title = port_attr(ports.get(name, {}), 'title', name)
             entry = scores[name]
@@ -492,7 +642,7 @@ def main():
             end = sunday - datetime.timedelta(days=7 * week)
             scores = compute_scores(history, ports_json, totals, end)
             print(f"===== As of {end} =====")
-            shelves = build_shelves(scores, ports_json)
+            shelves = build_shelves(scores, ports_json, end)
             print_shelves([shelf for shelf in shelves if shelf['id'] in ('trending', 'new', 'month')], scores, ports_json)
         return 0
 
@@ -514,18 +664,22 @@ def main():
     trim_history(history, KEEP_DAYS)
 
     scores = compute_scores(history, ports_json, counts, end)
-    shelves = build_shelves(scores, ports_json)
+    try:
+        shelves = build_shelves(scores, ports_json, end)
+        shelf_problem = None
+    except ShelfError as err:
+        shelves, shelf_problem = [], f"the shelves: {err}"
 
     if args.dry_run:
         print(f"Charts as of {end} (history {history['start']}, {history['days']} days):")
         print_shelves(shelves, scores, ports_json)
-        for problem in check_sane(scores, history, end, now, old_trends):
+        for problem in check_sane(scores, history, end, now, old_trends) + ([shelf_problem] if shelf_problem else []):
             print(f"Would not publish: {problem}")
         return 0
 
     write_json(HISTORY_FILE, history, separators=(',', ':'), sort_keys=True)
 
-    problems = check_sane(scores, history, end, now, old_trends)
+    problems = check_sane(scores, history, end, now, old_trends) + ([shelf_problem] if shelf_problem else [])
     if problems:
         for problem in problems:
             print(f"Not publishing the charts: {problem}", file=sys.stderr)
