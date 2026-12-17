@@ -1,2 +1,18 @@
+# macOS / Windows / editors
 .DS_Store
+._*
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Python
 __pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local cache written by tools/ports_info.py
+.hash_cache
