@@ -359,12 +359,12 @@
       "name": "2048plus.zip",
       "source": {
         "date_added": "2026-06-22",
-        "date_updated": "2026-12-06",
-        "md5": "cfa5af1846dcbe968b9303c0719a7825",
-        "release_id": "2026-12-06_0106",
+        "date_updated": "2026-12-19",
+        "md5": "79f29bafb6ff8f0526a544bef1baebbd",
+        "release_id": "2026-12-19_2234",
         "repo": "main",
-        "size": 150613919,
-        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-06_0106/2048plus.zip"
+        "size": 150640453,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/2048plus.zip"
       },
       "version": 4
     },
@@ -11459,12 +11459,12 @@
       "name": "blackmoonprophecyremake.zip",
       "source": {
         "date_added": "2026-12-12",
-        "date_updated": "2026-12-12",
-        "md5": "e852b4a21f50a22bd69ca802dd40ffc7",
-        "release_id": "2026-12-12_2107",
+        "date_updated": "2026-12-19",
+        "md5": "5b45fdf13d342b4b8d92a42346d8e7ed",
+        "release_id": "2026-12-19_2234",
         "repo": "main",
-        "size": 1474986,
-        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-12_2107/blackmoonprophecyremake.zip"
+        "size": 1475167,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/blackmoonprophecyremake.zip"
       },
       "version": 4
     },
@@ -23699,6 +23699,105 @@
       },
       "version": 4
     },
+    "clayman.zip": {
+      "attr": {
+        "arch": [],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "steamdeck:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "full",
+        "desc": "Clayman is a claymation arcade game about sliding down the endless facade of a skyscraper. Drag your clay hero between the window columns, punch the windows apart and keep the descent going while helicopters, lasers and missiles close in. There is no finish line: the building keeps scrolling and your score keeps climbing for as long as you stay alive. Every window you break while still on the move feeds a combo that multiplies your score up to three times, and the multiplier fades if you hesitate too long, so the run rewards nerve over patience. Shields, one-hit punches and speed boosts drop as you fall, and a local leaderboard keeps track of your best descent. Play Normal Mode until the building finally gets you, or take the 100-second Score Time Attack, where the difficulty climbs twice as fast and the clock decides the run. Made by Alhajillo Interactive as their first step onto retro handhelds.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "action",
+          "arcade"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Ready to run.",
+        "inst_md": null,
+        "min_glibc": "",
+        "porter": [
+          "Luizardoh"
+        ],
+        "reqs": [],
+        "rtr": true,
+        "runtime": [
+          "weston_pkg_0.2",
+          "godot_4.4"
+        ],
+        "store": [
+          {
+            "developerurl": "https://www.alhajillo.com",
+            "gameurl": "https://www.alhajillo.com/play-clayman/",
+            "name": "Own"
+          }
+        ],
+        "title": "The Clayman From Another Dimension Ate My Neighbors"
+      },
+      "items": [
+        "Clayman.sh",
+        "clayman"
+      ],
+      "items_opt": null,
+      "name": "clayman.zip",
+      "source": {
+        "date_added": "2026-12-19",
+        "date_updated": "2026-12-19",
+        "md5": "cb3bf4657ddbbe7b51c34a4ead634952",
+        "release_id": "2026-12-19_2234",
+        "repo": "main",
+        "size": 15562599,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/clayman.zip"
+      },
+      "version": 4
+    },
     "cleavingcaliber.zip": {
       "attr": {
         "arch": [
@@ -29197,6 +29296,100 @@
         "repo": "main",
         "size": 38381377,
         "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-04-12_1606/darkplaces.zip"
+      },
+      "version": 4
+    },
+    "darkreign.zip": {
+      "attr": {
+        "arch": [
+          "aarch64"
+        ],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "paid",
+        "desc": "Native handheld port of the science-fiction strategy game Dark Reign: The Future of War and its Rise of the Shadowhand expansion.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "strategy"
+        ],
+        "image": {
+          "covers": [],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Copy dkreign.exe, dark/, music/, TACTICS.CFG, LAYOUT.CFG, default.ldl, language.ldl, string.ldl, and string_e.ldl from an unmodified English GOG Dark Reign + Expansion installation to ports/darkreign/gamedata/.",
+        "inst_md": null,
+        "min_glibc": "2.35",
+        "porter": [
+          "DragDay7"
+        ],
+        "reqs": [],
+        "rtr": false,
+        "runtime": [],
+        "store": [
+          {
+            "developerurl": "https://www.auran.com/games/darkreign/drgame.htm",
+            "gameurl": "https://www.gog.com/en/game/dark_reign_expansion",
+            "name": "GOG"
+          }
+        ],
+        "title": "Dark Reign"
+      },
+      "items": [
+        "Dark Reign.sh",
+        "darkreign"
+      ],
+      "items_opt": null,
+      "name": "darkreign.zip",
+      "source": {
+        "date_added": "2026-12-19",
+        "date_updated": "2026-12-19",
+        "md5": "388b9cc5e752a90a5e0c8c7d6d4ea9ae",
+        "release_id": "2026-12-19_2234",
+        "repo": "main",
+        "size": 2118968,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/darkreign.zip"
       },
       "version": 4
     },
@@ -39856,6 +40049,89 @@
         "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-08-13_2211/endlessdungeon.zip"
       },
       "version": 2
+    },
+    "endlesssky.zip": {
+      "attr": {
+        "arch": [
+          "aarch64"
+        ],
+        "avail": [
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg35xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg351p:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "xu10:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "full",
+        "desc": "Explore other star systems. Earn money by trading, carrying passengers, or completing missions. Use your earnings to buy a better ship or to upgrade the weapons and engines on your current one. Blow up pirates. Take sides in a civil war. Or leave human space behind and hope to find some friendly aliens whose culture is more civilized than your own. A free, open-source space exploration, trading and combat game, played here with the controller: on-screen keyboard, radial menu, larger interface for small screens.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "adventure",
+          "simulation"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Ready to run. Needs OpenGL ES 3.0 and two analog sticks.",
+        "inst_md": null,
+        "min_glibc": "2.29",
+        "porter": [
+          "mandresve"
+        ],
+        "reqs": [
+          "analog_1",
+          "analog_2"
+        ],
+        "rtr": true,
+        "runtime": [],
+        "store": [],
+        "title": "Endless Sky"
+      },
+      "items": [
+        "Endless Sky.sh",
+        "endlesssky"
+      ],
+      "items_opt": null,
+      "name": "endlesssky.zip",
+      "source": {
+        "date_added": "2026-12-19",
+        "date_updated": "2026-12-19",
+        "md5": "a004d8e287e8601be068cac5465e491c",
+        "release_id": "2026-12-19_2234",
+        "repo": "main",
+        "size": 71483011,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/endlesssky.zip"
+      },
+      "version": 4
     },
     "endsoftheearth2.zip": {
       "attr": {
@@ -53732,6 +54008,98 @@
       },
       "version": 4
     },
+    "guessword.zip": {
+      "attr": {
+        "arch": [
+          "aarch64",
+          "x86_64"
+        ],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "steamdeck:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "full",
+        "desc": "Guess the hidden word one letter at a time before you run out of tries.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "puzzle"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Ready to run.",
+        "inst_md": null,
+        "min_glibc": "",
+        "porter": [
+          "DimeOdd"
+        ],
+        "reqs": [],
+        "rtr": true,
+        "runtime": [],
+        "store": [],
+        "title": "Guess Word"
+      },
+      "items": [
+        "Guess Word.sh",
+        "guessword"
+      ],
+      "items_opt": null,
+      "name": "guessword.zip",
+      "source": {
+        "date_added": "2026-12-19",
+        "date_updated": "2026-12-19",
+        "md5": "7e2c7b1c9ab161e5addbd23c7b3c7cd4",
+        "release_id": "2026-12-19_2234",
+        "repo": "main",
+        "size": 375043,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/guessword.zip"
+      },
+      "version": 4
+    },
     "gumchugirl.zip": {
       "attr": {
         "arch": [
@@ -59344,6 +59712,107 @@
         "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2025-10-04_1030/hota.zip"
       },
       "version": 2
+    },
+    "hotlinemiami.zip": {
+      "attr": {
+        "arch": [
+          "aarch64"
+        ],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "paid",
+        "desc": "A brutal top-down action game set in 1989 Miami: one hit kills you and every enemy, so each floor is a split-second puzzle of doors, weapons and timing, to a pounding synthwave soundtrack.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "action"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Copy Hotline, HotlineMiami_GL.wad and the .ogg music from the Linux version (GOG: data/noarch/game in the Linux installer; Steam: the Linux depot, see README) into ports/hotlinemiami/gamedata. The first launch compiles the game for your device (about 10 to 20 minutes).",
+        "inst_md": null,
+        "min_glibc": "2.30",
+        "porter": [
+          "Knifethrower"
+        ],
+        "reqs": [],
+        "rtr": false,
+        "runtime": [],
+        "store": [
+          {
+            "developerurl": "https://devolverdigital.com/",
+            "gameurl": "https://www.gog.com/en/game/hotline_miami",
+            "name": "GOG"
+          },
+          {
+            "developerurl": "https://devolverdigital.com/",
+            "gameurl": "https://store.steampowered.com/app/219150/Hotline_Miami/",
+            "name": "Steam"
+          }
+        ],
+        "title": "Hotline Miami"
+      },
+      "items": [
+        "Hotline Miami.sh",
+        "hotlinemiami"
+      ],
+      "items_opt": null,
+      "name": "hotlinemiami.zip",
+      "source": {
+        "date_added": "2026-12-19",
+        "date_updated": "2026-12-19",
+        "md5": "171ac4ce77ba3ba76e7ed0f6e43d60a3",
+        "release_id": "2026-12-19_2234",
+        "repo": "main",
+        "size": 23621959,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/hotlinemiami.zip"
+      },
+      "version": 4
     },
     "hotlinesanzu.zip": {
       "attr": {
@@ -80390,6 +80859,100 @@
       },
       "version": 4
     },
+    "motoracer.zip": {
+      "attr": {
+        "arch": [
+          "aarch64"
+        ],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "paid",
+        "desc": "Classic 1997 arcade motorcycle racer by Delphine Software featuring high-speed Superbike circuits and off-road Motocross tracks across Single Race, Time Attack, and Championship modes.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "racing"
+        ],
+        "image": {
+          "covers": [],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "From your legally purchased GOG copy of Moto Racer, copy the data/ folder and music files 02.wav through 13.wav into ports/motoracer/gamedata/ before launching.",
+        "inst_md": null,
+        "min_glibc": "2.34",
+        "porter": [
+          "TODO_PORTER"
+        ],
+        "reqs": [],
+        "rtr": false,
+        "runtime": [],
+        "store": [
+          {
+            "developerurl": "https://en.wikipedia.org/wiki/Delphine_Software_International",
+            "gameurl": "https://www.gog.com/en/game/moto_racer",
+            "name": "GOG"
+          }
+        ],
+        "title": "Moto Racer"
+      },
+      "items": [
+        "Moto Racer.sh",
+        "motoracer"
+      ],
+      "items_opt": null,
+      "name": "motoracer.zip",
+      "source": {
+        "date_added": "2026-12-19",
+        "date_updated": "2026-12-19",
+        "md5": "75d670eb862c6067ddf6218a2e722a06",
+        "release_id": "2026-12-19_2234",
+        "repo": "main",
+        "size": 859403,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/motoracer.zip"
+      },
+      "version": 4
+    },
     "moviemaster.zip": {
       "attr": {
         "arch": [
@@ -90579,6 +91142,96 @@
       },
       "version": 4
     },
+    "oregontrail.zip": {
+      "attr": {
+        "arch": [],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "steamdeck:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "paid",
+        "desc": "The 1985 Apple II edition of The Oregon Trail, played on handhelds. A LOVE 11.5 runtime runs the original game programs from your own disk images, with D-pad text entry, a button setup screen, hunting and river crossings.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "adventure",
+          "simulation"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Copy images of your two original Oregon Trail Apple II disks (140 KB .dsk files) to /disks before launching. No game data is included.",
+        "inst_md": null,
+        "min_glibc": "",
+        "porter": [
+          "Zacmario"
+        ],
+        "reqs": [],
+        "rtr": false,
+        "runtime": [],
+        "store": [],
+        "title": "The Oregon Trail (Apple II)"
+      },
+      "items": [
+        "Oregon Trail.sh",
+        "oregontrail"
+      ],
+      "items_opt": null,
+      "name": "oregontrail.zip",
+      "source": {
+        "date_added": "2026-12-19",
+        "date_updated": "2026-12-19",
+        "md5": "ad4f3fea9a5f52d43e012500a856616a",
+        "release_id": "2026-12-19_2234",
+        "repo": "main",
+        "size": 109770,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/oregontrail.zip"
+      },
+      "version": 4
+    },
     "orthodon.zip": {
       "attr": {
         "arch": [],
@@ -99086,6 +99739,7 @@
           "rg-arc-s:ALL",
           "rg353m:ALL",
           "rg353ps:ALL",
+          "rg351mp:ALL",
           "rg503:ALL",
           "rg552:ALL",
           "rgcubexx:ALL",
@@ -99097,19 +99751,29 @@
           "rg34xx-h:ALL",
           "rg34xx-sp:ALL",
           "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
           "rgb10:ALL",
+          "rgb20s:ALL",
           "rgb30:ALL",
           "rk2023:ALL",
           "x55:ALL",
           "rgb10max3:ALL",
           "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
           "ogu:ALL",
           "ace:ALL",
+          "chi:ALL",
           "trimui-smart-pro:ALL",
           "trimui-brick:ALL",
           "rp5:ALL",
           "rpmini:ALL",
-          "gkd-bubble:ALL"
+          "gkd-bubble:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
         ],
         "availability": "paid",
         "desc": "A fan-made port of the classic tower defense game. You must place plants to defend your house from invading zombies. Requires original game assets from Plants vs. Zombies GOTY edition.",
@@ -99127,13 +99791,11 @@
         },
         "inst": "Provide the main.pak file and properties/ folder from a legal copy of Plants vs. Zombies GOTY into the pvz_portable folder.",
         "inst_md": null,
-        "min_glibc": "",
+        "min_glibc": "2.35",
         "porter": [
           "gama97"
         ],
-        "reqs": [
-          "power"
-        ],
+        "reqs": [],
         "rtr": false,
         "runtime": [],
         "store": [
@@ -99146,19 +99808,19 @@
         "title": "Plants Vs Zombies Portable"
       },
       "items": [
-        "PvZPortable.sh",
+        "PvzPortable.sh",
         "pvz_portable"
       ],
       "items_opt": null,
       "name": "pvz_portable.zip",
       "source": {
         "date_added": "2026-08-05",
-        "date_updated": "2026-08-05",
-        "md5": "75d4d43f8e34735a68bf328d138d35c4",
-        "release_id": "2026-08-05_0732",
+        "date_updated": "2026-12-19",
+        "md5": "396333a84abfcf4ed5f188769268f700",
+        "release_id": "2026-12-19_2234",
         "repo": "main",
-        "size": 2522075,
-        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-08-05_0732/pvz_portable.zip"
+        "size": 4062022,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/pvz_portable.zip"
       },
       "version": 4
     },
@@ -100879,6 +101541,108 @@
         "repo": "main",
         "size": 8205724,
         "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2025-07-16_2108/ragingblasters.zip"
+      },
+      "version": 4
+    },
+    "raiderkid.zip": {
+      "attr": {
+        "arch": [
+          "aarch64"
+        ],
+        "avail": [
+          "rg-arc-d:ALL",
+          "rg-arc-s:ALL",
+          "rg353m:ALL",
+          "rg353ps:ALL",
+          "rg351mp:ALL",
+          "rg503:ALL",
+          "rg552:ALL",
+          "rgcubexx:ALL",
+          "rg40xx-h:ALL",
+          "rg40xx-v:ALL",
+          "rg35xx-plus:ALL",
+          "rg35xx-h:ALL",
+          "rg35xx-sp:ALL",
+          "rg34xx-h:ALL",
+          "rg34xx-sp:ALL",
+          "rg28xx:ALL",
+          "rg351p:ALL",
+          "rg351v:ALL",
+          "rgb10:ALL",
+          "rgb20s:ALL",
+          "rgb30:ALL",
+          "rk2023:ALL",
+          "x55:ALL",
+          "rgb10max3:ALL",
+          "rgb10max3pro:ALL",
+          "oga:ALL",
+          "ogs:ALL",
+          "ogu:ALL",
+          "ace:ALL",
+          "chi:ALL",
+          "trimui-smart-pro:ALL",
+          "trimui-brick:ALL",
+          "rp5:ALL",
+          "rpmini:ALL",
+          "gkd-bubble:ALL",
+          "xu10:ALL",
+          "r33s:ALL",
+          "r35s:ALL",
+          "r36s:ALL"
+        ],
+        "availability": "paid",
+        "desc": "Play as Alex, a kid who\u2019s itching to explore the nearby ruins while everyone else is busy attending a lecture about\u2026 rocks?! As a mysterious voice calls you into action, unraveling the secrets of The Ruby Chest becomes the only way to go back home.",
+        "desc_md": null,
+        "exp": false,
+        "genres": [
+          "adventure",
+          "platformer"
+        ],
+        "image": {
+          "covers": [
+            "cover.png"
+          ],
+          "screenshot": "screenshot.png",
+          "thumbnail": null,
+          "video": null
+        },
+        "inst": "Purchase Raider Kid and the Ruby Chest from itch.io or Steam.  \nCopy the macOS version of the game: Ruby.app, or the zip it came in, into ports/raiderkid/gamedata.  \nThe first launch builds the game on the handheld (about 5 minutes, needs about 1 GB free on device), no Wi-Fi needed. 64-bit (aarch64) firmwares only.",
+        "inst_md": "Purchase Raider Kid and the Ruby Chest from itch.io or Steam.\nCopy the macOS version of the game: Ruby.app, or the zip it came in, into ports/raiderkid/gamedata.\nThe first launch builds the game on the handheld (about 5 minutes, needs about 1 GB free on device), no Wi-Fi needed. 64-bit (aarch64) firmwares only.",
+        "min_glibc": "2.30",
+        "porter": [
+          "Fraxinus88"
+        ],
+        "reqs": [],
+        "rtr": false,
+        "runtime": [],
+        "store": [
+          {
+            "developerurl": "https://linktr.ee/cacareco_games",
+            "gameurl": "https://cacareco.itch.io/ruby",
+            "name": "itch.io"
+          },
+          {
+            "developerurl": "https://linktr.ee/cacareco_games",
+            "gameurl": "https://store.steampowered.com/app/1085040/",
+            "name": "Steam"
+          }
+        ],
+        "title": "Raider Kid and the Ruby Chest"
+      },
+      "items": [
+        "Raider Kid and the Ruby Chest.sh",
+        "raiderkid"
+      ],
+      "items_opt": null,
+      "name": "raiderkid.zip",
+      "source": {
+        "date_added": "2026-12-19",
+        "date_updated": "2026-12-19",
+        "md5": "cf4b8adc28f7e5768c0cfd530eeb8736",
+        "release_id": "2026-12-19_2234",
+        "repo": "main",
+        "size": 43826906,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/raiderkid.zip"
       },
       "version": 4
     },
@@ -134725,7 +135489,7 @@
         },
         "inst": "Ready to run, no additional files needed. Your own WAV samples go in ports/twill/samples.",
         "inst_md": null,
-        "min_glibc": "2.27",
+        "min_glibc": "2.29",
         "porter": [
           "LiminalKid"
         ],
@@ -134745,12 +135509,12 @@
       "name": "twill.zip",
       "source": {
         "date_added": "2026-11-24",
-        "date_updated": "2026-11-24",
-        "md5": "7e2a5b28f0de6d95ffb871d00bef6fbf",
-        "release_id": "2026-11-24_1333",
+        "date_updated": "2026-12-19",
+        "md5": "118ec6464efe38bc5b0ac1819f27128f",
+        "release_id": "2026-12-19_2234",
         "repo": "main",
-        "size": 2204720,
-        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-11-24_1333/twill.zip"
+        "size": 2717156,
+        "url": "https://github.com/PortsMaster/PortMaster-New/releases/download/2026-12-19_2234/twill.zip"
       },
       "version": 4
     },
